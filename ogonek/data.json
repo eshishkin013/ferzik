@@ -1,14 +1,14 @@
 {
- "updated": "06.12 16:45",
+ "updated": "07.12 00:05",
  "goal": 20,
  "start": "2026-12-05",
  "streak": 0,
  "best": 0,
  "mode": "off",
  "debts": [],
- "todayLeft": 0,
+ "todayLeft": 20,
  "todayDone": false,
- "todayFrozen": true,
+ "todayFrozen": false,
  "creditIn": 0,
  "creditOut": 0,
  "everLit": false,
@@ -16,22 +16,13 @@
   "text": "🔥 0",
   "icon": "🔥",
   "days": 0,
-  "line": "турнир 🏆\nудачи!",
+  "line": "осталось 20,\nподнажми!",
   "color": "#7a8580",
-  "full": "🔥 0\nтурнир 🏆\nудачи!",
+  "full": "🔥 0\nосталось 20,\nподнажми!",
   "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_off.png",
   "num": "0"
  },
  "days": [
-  {
-   "d": "2026-10-26",
-   "p": 0,
-   "w": 0,
-   "g": {},
-   "gr": {},
-   "known": false,
-   "s": ""
-  },
   {
    "d": "2026-10-27",
    "p": 0,
@@ -428,6 +419,15 @@
    },
    "known": true,
    "s": "frozen"
+  },
+  {
+   "d": "2026-12-07",
+   "p": 0,
+   "w": 0,
+   "g": {},
+   "gr": {},
+   "known": true,
+   "s": "today"
   }
  ]
 }
