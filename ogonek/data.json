@@ -1,12 +1,12 @@
 {
- "updated": "07.12 21:41",
+ "updated": "07.12 21:55",
  "goal": 20,
  "start": "2026-12-05",
  "streak": 0,
  "best": 0,
  "mode": "off",
  "debts": [],
- "todayLeft": 16,
+ "todayLeft": 15,
  "todayDone": false,
  "todayFrozen": false,
  "creditIn": 0,
@@ -16,9 +16,9 @@
   "text": "🔥 0",
   "icon": "🔥",
   "days": 0,
-  "line": "осталось 16,\nподнажми!",
+  "line": "осталось 15,\nподнажми!",
   "color": "#7a8580",
-  "full": "🔥 0\nосталось 16,\nподнажми!",
+  "full": "🔥 0\nосталось 15,\nподнажми!",
   "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_off.png",
   "num": "0"
  },
@@ -430,15 +430,15 @@
   },
   {
    "d": "2026-12-07",
-   "p": 4,
-   "w": 2,
+   "p": 5,
+   "w": 3,
    "g": {
-    "bullet": 6,
+    "bullet": 7,
     "blitz": 7
    },
    "gr": {
     "bullet": [
-     3,
+     4,
      0,
      3
     ],
