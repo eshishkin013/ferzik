@@ -1,5 +1,5 @@
 {
- "updated": "07.12 19:25",
+ "updated": "07.12 19:35",
  "goal": 20,
  "start": "2026-12-05",
  "streak": 0,
@@ -425,19 +425,19 @@
    "p": 4,
    "w": 2,
    "g": {
-    "bullet": 3,
-    "blitz": 4
+    "blitz": 5,
+    "bullet": 3
    },
    "gr": {
+    "blitz": [
+     2,
+     1,
+     2
+    ],
     "bullet": [
      0,
      0,
      3
-    ],
-    "blitz": [
-     1,
-     1,
-     2
     ]
    },
    "known": true,
