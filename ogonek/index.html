@@ -61,6 +61,7 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 .week .f{height:40px;display:flex;align-items:flex-end;justify-content:center;font-size:26px}
 .week .f svg{width:28px;height:40px}
 .week .f.no{opacity:.3}
+.week .f.some{opacity:.8}
 .week .fut .f{opacity:.12}
 .week .fut .d{opacity:.6}
 .week .n{font-size:12px;color:var(--muted)}
@@ -256,7 +257,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   document.getElementById("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{
     const d=iso(mon+i*DAY), x=byD[d], nm=WD[(i+1)%7];
     if(!x||d>today.d) return `<div class="fut"><div class="d">${nm}</div><div class="f">${flame("off")}</div><div class="n">&nbsp;</div></div>`;
-    return `<div class="${d==today.d?"cur":""}"><div class="d">${nm}</div><div class="f ${x.lit||x.pz||x.fz||x.rz?"":"no"}">${icon(x)}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
+    return `<div class="${d==today.d?"cur":""}"><div class="d">${nm}</div><div class="f ${x.lit||x.pz||x.fz||x.rz?"":x.p>0?"some":"no"}">${icon(x)}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
 
   const L=[
     ["off",`Серый — не горит`,`Чтобы зажечь, реши за день <b style="display:inline;font-size:15px;color:var(--gold)">20 задач</b>, и чтобы <b style="display:inline;font-size:15px;color:var(--gold)">13</b> из них были верными.`],
