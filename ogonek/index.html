@@ -68,6 +68,7 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 .cal .some{background:rgba(255,138,42,.18);color:var(--cream)}
 .cal .pz{background:rgba(120,180,255,.3);color:#e6f0ff;font-weight:800}
 .cal .fz{background:rgba(226,178,80,.35);color:#fff3c4;font-weight:800}
+.cal .rz{background:rgba(210,240,255,.22);color:#eaf8ff;font-weight:800;border:1px dashed rgba(210,240,255,.6)}
 .cal .unk{background:transparent}
 .cal .h{aspect-ratio:auto;background:none;font-weight:800}
 .cal .now{outline:2px solid var(--gold)}
@@ -161,7 +162,7 @@ function needTxt(n,w){if(w&&w>=n)return vw(w);return n+" "+pl(n,"задача","
 fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const G=D.goal, GW=D.goalW||0, LV=D.lvW||{2:20,3:30};
   const fk=D.flame||D.mode;
-  const days=D.days.map(x=>({...x,lit:x.s=="done"||x.s=="repaid",pz:x.s=="debt",fz:x.s=="frozen"})), today=days[days.length-1];
+  const days=D.days.map(x=>({...x,lit:x.s=="done"||x.s=="repaid",pz:x.s=="debt",fz:x.s=="frozen",rz:x.s=="rest"})), today=days[days.length-1];
   const fl=document.getElementById("flame");fl.className="flame "+fk;fl.innerHTML=flame(fk);
   document.getElementById("num").textContent=D.streak;
   document.getElementById("lbl").textContent=pl(D.streak,"день","дня","дней")+(D.mode=="pause"?" · пауза":" подряд");
@@ -170,7 +171,8 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const norm=GW?`${G} задач и ${GW} верных`:`${G} задач`;
   const dm=s=>s.slice(8)+"."+s.slice(5,7);
   let st;
-  if(D.todayFrozen) st="Сегодня турнир 🏆 Задачи отдыхают, огонёк в безопасности. <b>Удачи за доской!</b>";
+  if(D.todayRest) st="Сегодня заморозка ❄️ Родители дали выходной — огонёк в безопасности. <b>Отдыхай!</b>";
+  else if(D.todayFrozen) st="Сегодня турнир 🏆 Задачи отдыхают, огонёк в безопасности. <b>Удачи за доской!</b>";
   else if(D.mode=="pause"){const x=D.debts[0];
     st=`Огонёк на паузе. Долг: <b>${needTxt(dn,dw)}</b>`+(D.debts.length==1?` за ${dm(x.d)}`:"")+
        ` — закрой до конца <b>${dm(x.until)}</b>, и огонёк снова загорится. Не закроешь — погаснет.`}
@@ -186,7 +188,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
 
   const got=today.p+D.creditIn;
   document.getElementById("tp").textContent=got;
-  document.getElementById("tg").textContent=D.todayFrozen?"турнир 🏆":"из "+plan+" задач";
+  document.getElementById("tg").textContent=D.todayRest?"заморозка ❄️":D.todayFrozen?"турнир 🏆":"из "+plan+" задач";
   const arc=document.getElementById("arc");arc.setAttribute("stroke-dasharray",(Math.min(1,got/plan)*327)+" 327");if(!got)arc.style.display="none";
   document.getElementById("facts").innerHTML=
     (D.creditIn?`<div>Запас со вчера: <b>${D.creditIn}</b></div>`:"")+
@@ -216,7 +218,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const kindOf=x=>x.lit?({2:"orange",3:"red"}[x.lv]||"lit"):x.pz?"pause":"off";
   const wk=days.slice(-7);
   document.getElementById("week").innerHTML=wk.map((x,i)=>{
-    return `<div class="${i==6?"cur":""}"><div class="d">${WD[dd(x.d).getUTCDay()]}</div><div class="f ${x.lit||x.pz||x.fz?"":"no"}">${x.fz?"🏆":flame(kindOf(x))}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
+    return `<div class="${i==6?"cur":""}"><div class="d">${WD[dd(x.d).getUTCDay()]}</div><div class="f ${x.lit||x.pz||x.fz||x.rz?"":"no"}">${x.fz?"🏆":x.rz?"❄️":flame(kindOf(x))}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
 
   const L=[
     ["off",`Серый — не горит`,`Чтобы зажечь, реши за день <b style="display:inline;font-size:15px;color:var(--gold)">20 задач</b>, и чтобы <b style="display:inline;font-size:15px;color:var(--gold)">13</b> из них были верными.`],
@@ -224,7 +226,8 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
     ["orange",`Оранжевый — сильный день`,`20 верных задач за день.`],
     ["red",`Красный с короной — максимум`,`30 верных задач за день. Самый сильный огонёк!`],
     ["pause",`Синий — пауза`,`Вчера норма не набралась — это долг. У тебя 2 дня, чтобы его решить: решил — огонёк снова горит, не решил — гаснет.`],
-    ["🏆",`Кубок — турнир`,`В день турнира задачи можно не решать: огонёк не гаснет.`]];
+    ["🏆",`Кубок — турнир`,`В день турнира задачи можно не решать: огонёк не гаснет.`],
+    ["❄️",`Снежинка — заморозка`,`Выходной, который дают только мама или папа: поход, поездка, болезнь. Задачи можно не решать — огонёк не гаснет, но и серия в этот день не растёт.`]];
   document.getElementById("legend").innerHTML=L.map(([k,t,s])=>
     `<div class="it"><div class="ic">${PAL[k]?flame(k):k}</div><div class="tx"><b>${t}</b>${s}</div></div>`).join("")+
     `<div class="note">Важно: нужны <b>оба</b> условия. 12 верных из 12 — молодец, но норма — <b>20 задач</b>. А 20 задач и 10 верных — значит, реши ещё несколько, пока не будет <b>13 верных</b>.<br>Каждый день считается с нуля: лишние задачи на завтра не переносятся.</div>`;
@@ -236,7 +239,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const wd=(dd(today.d).getUTCDay()+6)%7;
   const cal=days.slice(-(35+wd+1));
   document.getElementById("cal").innerHTML=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<div class="h">${x}</div>`).join("")+cal.map((x,i)=>{
-    const c=!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.pz?"pz":x.p>0?"some":"";
+    const c=!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.rz?"rz":x.pz?"pz":x.p>0?"some":"";
     return `<div class="${c} ${i==cal.length-1?"now":""}" title="${x.d}: ${x.p}, верно ${x.w}">${dd(x.d).getUTCDate()}</div>`}).join("")+"<div class='unk'></div>".repeat(6-wd);
   const m=days.slice(-30), sum=m.reduce((a,x)=>a+x.p,0), sw=m.reduce((a,x)=>a+x.w,0), lit=m.filter(x=>x.lit).length;
   document.getElementById("sum").innerHTML=`<div class="row"><span>Задач за 30 дней</span><b>${sum}</b></div><div class="row"><span>Из них верных</span><b>${sw}</b></div><div class="row"><span>Дней с огоньком</span><b>${lit} из 30</b></div>`;
