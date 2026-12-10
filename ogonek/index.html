@@ -57,9 +57,18 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 .week .f{height:40px;display:flex;align-items:flex-end;justify-content:center;font-size:26px}
 .week .f svg{width:28px;height:40px}
 .week .f.no{opacity:.3}
+.week .fut .f{opacity:.12}
+.week .fut .d{opacity:.6}
 .week .n{font-size:12px;color:var(--muted)}
 .week .cur .d{color:var(--gold);font-weight:800}
-.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mnav b{font-size:18px}
+.mnav button{width:40px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--cream);font-size:22px;line-height:1;cursor:pointer}
+.mnav button:disabled{opacity:.2;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr) 30px;gap:5px}
+.cal .wk{background:none;aspect-ratio:auto}
+.cal .wk svg{width:22px;height:30px}
+.cal .fut{background:rgba(255,255,255,.025);color:rgba(169,179,173,.45)}
 .cal div{aspect-ratio:1;border-radius:7px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);position:relative}
 .cal .lit{background:linear-gradient(160deg,#fff07a,#ffc21f);color:#3a2a00;font-weight:800}
 .cal .lo{background:linear-gradient(160deg,var(--fire2),var(--fire));color:#3a1a00;font-weight:800}
@@ -85,9 +94,16 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 .rank .p{font-size:34px;line-height:1.1;filter:grayscale(1);opacity:.35}
 .rank .k{font-size:13px;font-weight:800;margin-top:2px}
 .rank .s{font-size:12px;color:var(--muted)}
-.rank.got{border-color:rgba(226,178,80,.6);background:rgba(226,178,80,.1)}
-.rank.got .p{filter:none;opacity:1}
-.rank.next{border-style:dashed;border-color:rgba(226,178,80,.5)}
+.rank.got{border:1.5px solid #ffcf4a;background:linear-gradient(160deg,rgba(255,207,74,.32),rgba(255,138,42,.16));
+ box-shadow:0 0 16px rgba(255,180,60,.4);animation:glow 2.6s ease-in-out infinite}
+.rank.got .p{filter:drop-shadow(0 0 8px rgba(255,207,74,.9));opacity:1;color:#ffe08a}
+.rank.got .k{color:#fff3c4}
+.rank.got .s{color:#ffd98a}
+@keyframes glow{50%{box-shadow:0 0 30px rgba(255,180,60,.75)}}
+.rank.next{border-style:dashed;border-color:rgba(226,178,80,.55)}
+.rank.next .p{opacity:.6}
+.rnext{margin-top:12px;text-align:center;font-size:15px;color:var(--muted)}
+.rnext b{color:var(--gold)}
 .row{display:flex;justify-content:space-between;gap:10px;margin:6px 0}
 .row b{color:var(--gold)}
 .gm{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
@@ -128,12 +144,14 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 
   <div class="card"><h2>Неделя</h2><div class="week" id="week"></div></div>
 
-  <div class="card legend"><h2>Как горит огонёк</h2><div id="legend"></div></div>
-
-  <div class="card"><h2>Звания огонька</h2><div class="ranks" id="ranks"></div></div>
-
-  <div class="card"><h2>6 недель</h2><div class="cal" id="cal"></div>
+  <div class="card"><h2>Календарь</h2>
+    <div class="mnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><b id="mname"></b><button id="next" aria-label="Следующий месяц">›</button></div>
+    <div class="cal" id="cal"></div>
     <div style="margin-top:14px" id="sum"></div></div>
+
+  <div class="card"><h2>Звания огонька</h2><div class="ranks" id="ranks"></div><div class="rnext" id="rnext"></div></div>
+
+  <div class="card legend"><h2>Как горит огонёк</h2><div id="legend"></div></div>
 
   <div class="foot" id="foot"></div>
 </div>
@@ -216,9 +234,15 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   document.getElementById("games").innerHTML=rows.join("")||'<div class="nog">Сегодня ещё не играл</div>';
 
   const kindOf=x=>x.lit?({2:"orange",3:"red"}[x.lv]||"lit"):x.pz?"pause":"off";
-  const wk=days.slice(-7);
-  document.getElementById("week").innerHTML=wk.map((x,i)=>{
-    return `<div class="${i==6?"cur":""}"><div class="d">${WD[dd(x.d).getUTCDay()]}</div><div class="f ${x.lit||x.pz||x.fz||x.rz?"":"no"}">${x.fz?"🏆":x.rz?"❄️":flame(kindOf(x))}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
+  const byD=Object.fromEntries(days.map(x=>[x.d,x]));
+  const iso=t=>new Date(t).toISOString().slice(0,10), DAY=864e5, T0=dd(today.d).getTime();
+  const icon=x=>x.fz?"🏆":x.rz?"❄️":flame(kindOf(x));
+  // неделя — с понедельника по воскресенье текущей недели
+  const mon=T0-((dd(today.d).getUTCDay()+6)%7)*DAY;
+  document.getElementById("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{
+    const d=iso(mon+i*DAY), x=byD[d], nm=WD[(i+1)%7];
+    if(!x||d>today.d) return `<div class="fut"><div class="d">${nm}</div><div class="f">${flame("off")}</div><div class="n">&nbsp;</div></div>`;
+    return `<div class="${d==today.d?"cur":""}"><div class="d">${nm}</div><div class="f ${x.lit||x.pz||x.fz||x.rz?"":"no"}">${icon(x)}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
 
   const L=[
     ["off",`Серый — не горит`,`Чтобы зажечь, реши за день <b style="display:inline;font-size:15px;color:var(--gold)">20 задач</b>, и чтобы <b style="display:inline;font-size:15px;color:var(--gold)">13</b> из них были верными.`],
@@ -235,14 +259,39 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const ri=RANKS.findIndex(r=>D.best<r[0]);
   document.getElementById("ranks").innerHTML=RANKS.map((r,i)=>{
     const got=D.best>=r[0];return `<div class="rank ${got?"got":i==ri?"next":""}"><div class="p">${r[1]}</div><div class="k">${r[2]}</div><div class="s">${r[0]} ${pl(r[0],"день","дня","дней")}</div></div>`}).join("");
+  if(ri>=0){const r=RANKS[ri], left=r[0]-D.streak;
+    document.getElementById("rnext").innerHTML=left>0?`До звания «${r[2]}» — ещё <b>${left} ${pl(left,"день","дня","дней")}</b> огонька подряд`:""}
+  else document.getElementById("rnext").innerHTML="Все звания собраны! 👑";
 
-  const wd=(dd(today.d).getUTCDay()+6)%7;
-  const cal=days.slice(-(35+wd+1));
-  document.getElementById("cal").innerHTML=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<div class="h">${x}</div>`).join("")+cal.map((x,i)=>{
-    const c=!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.rz?"rz":x.pz?"pz":x.p>0?"some":"";
-    return `<div class="${c} ${i==cal.length-1?"now":""}" title="${x.d}: ${x.p}, верно ${x.w}">${dd(x.d).getUTCDate()}</div>`}).join("")+"<div class='unk'></div>".repeat(6-wd);
-  const m=days.slice(-30), sum=m.reduce((a,x)=>a+x.p,0), sw=m.reduce((a,x)=>a+x.w,0), lit=m.filter(x=>x.lit).length;
-  document.getElementById("sum").innerHTML=`<div class="row"><span>Задач за 30 дней</span><b>${sum}</b></div><div class="row"><span>Из них верных</span><b>${sw}</b></div><div class="row"><span>Дней с огоньком</span><b>${lit} из 30</b></div>`;
+  // календарь по месяцам; справа — огонёк за неделю, где огонёк горел каждый день
+  const MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+  const MP=["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"];
+  const td=dd(today.d), first=dd(days[0].d);
+  let cy=td.getUTCFullYear(), cmo=td.getUTCMonth();
+  const okDay=x=>x&&(x.lit||x.fz||x.rz);
+  function drawCal(){
+    const m0=Date.UTC(cy,cmo,1), n=new Date(Date.UTC(cy,cmo+1,0)).getUTCDate(), off=(new Date(m0).getUTCDay()+6)%7;
+    document.getElementById("mname").textContent=MN[cmo]+" "+cy;
+    document.getElementById("prev").disabled=cy*12+cmo<=first.getUTCFullYear()*12+first.getUTCMonth();
+    document.getElementById("next").disabled=cy*12+cmo>=td.getUTCFullYear()*12+td.getUTCMonth();
+    let h=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<div class="h">${x}</div>`).join("")+`<div class="h"></div>`;
+    const weeks=Math.ceil((off+n)/7);
+    for(let w=0;w<weeks;w++){
+      const ws=m0+(w*7-off)*DAY, wdays=[0,1,2,3,4,5,6].map(i=>iso(ws+i*DAY));
+      for(const d of wdays){
+        const inM=d.slice(0,7)==iso(m0).slice(0,7), x=byD[d];
+        if(!inM){h+=`<div class="unk"></div>`;continue}
+        const c=d>today.d?"fut":!x||!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.rz?"rz":x.pz?"pz":x.p>0?"some":"";
+        h+=`<div class="${c} ${d==today.d?"now":""}" title="${x?d+": "+x.p+", верно "+x.w:d}">${+d.slice(8)}</div>`}
+      const full=wdays.every(d=>d<=today.d&&okDay(byD[d]))&&wdays.some(d=>byD[d].lit);
+      h+=`<div class="wk" title="${full?"вся неделя с огоньком":""}">${full?flame("orange"):""}</div>`}
+    document.getElementById("cal").innerHTML=h;
+    const m=days.filter(x=>x.d.slice(0,7)==iso(m0).slice(0,7));
+    const sum=m.reduce((a,x)=>a+x.p,0), sw=m.reduce((a,x)=>a+x.w,0), lit=m.filter(x=>x.lit).length;
+    document.getElementById("sum").innerHTML=`<div class="row"><span>Задач в ${MP[cmo]}</span><b>${sum}</b></div><div class="row"><span>Из них верных</span><b>${sw}</b></div><div class="row"><span>Дней с огоньком</span><b>${lit} из ${m.length}</b></div>`}
+  document.getElementById("prev").onclick=()=>{if(--cmo<0){cmo=11;cy--}drawCal()};
+  document.getElementById("next").onclick=()=>{if(++cmo>11){cmo=0;cy++}drawCal()};
+  drawCal();
   document.getElementById("foot").textContent="Обновлено "+D.updated;
 }).catch(()=>{document.getElementById("status").textContent="Не получилось загрузить данные, обнови страницу."});
 </script>
