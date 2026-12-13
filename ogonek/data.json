@@ -1,5 +1,5 @@
 {
- "updated": "13.12 16:05",
+ "updated": "13.12 16:15",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -11,10 +11,10 @@
  "mode": "lit",
  "flame": "lit",
  "debts": [],
- "todayLeft": 20,
- "todayLeftW": 13,
+ "todayLeft": 0,
+ "todayLeftW": 0,
  "todayDone": false,
- "todayFrozen": false,
+ "todayFrozen": true,
  "todayLevel": 0,
  "todayW": 0,
  "goalW": 13,
@@ -22,13 +22,13 @@
  "creditOut": 0,
  "everLit": true,
  "widget": {
-  "text": "🔥 3",
-  "icon": "🔥",
+  "text": "🏆 3",
+  "icon": "🏆",
   "days": 3,
-  "line": "ещё 20 задач и 13 верных",
+  "line": "турнир 🏆\nудачи!",
   "color": "#ffc93a",
-  "full": "🔥 3\nещё 20 задач и 13 верных",
-  "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_lit.png",
+  "full": "🏆 3\nтурнир 🏆\nудачи!",
+  "img": "https://eshishkin013.github.io/ferzik/ogonek/trophy.png",
   "num": "3"
  },
  "todayRest": false,
@@ -1152,7 +1152,7 @@
    "g": {},
    "gr": {},
    "known": true,
-   "s": "today",
+   "s": "frozen",
    "lv": 0
   }
  ]
