@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Огонёк Андрея — превью</title>
+<meta property="og:title" content="Огонёк Андрея 🔥">
+<meta property="og:description" content="20 задач и 13 верных в день — и огонёк горит">
+<meta name="theme-color" content="#16251d">
+<style>
+:root{--deep:#16251d;--deep2:#1f382b;--cream:#f8f1e3;--gold:#e2b250;--fire:#ff8a2a;--fire2:#ffcf4a;--ash:#55625b;--muted:#a9b3ad;--yel:#ffd84a;--org:#ff8a2a;--red:#ff3b2a;--blue:#78b4ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--cream);-webkit-font-smoothing:antialiased;line-height:1.5;font-size:17px;min-height:100vh;
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,138,42,.16),transparent 55%),conic-gradient(#1d3428 25%,#1a2f24 0 50%,#1d3428 0 75%,#1a2f24 0) 0 0/88px 88px}
+.wrap{max-width:520px;margin:0 auto;padding:28px 18px 48px}
+.hero{text-align:center;padding:18px 0 8px}
+.flame{width:160px;height:220px;margin:0 auto;position:relative}
+.flame svg{width:100%;height:100%;animation:flick 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.flame.lit svg{filter:drop-shadow(0 0 24px rgba(255,214,70,.55))}
+.flame.orange svg{filter:drop-shadow(0 0 28px rgba(255,138,42,.6))}
+.flame.red svg{filter:drop-shadow(0 0 32px rgba(255,50,30,.7))}
+.flame.pause svg{filter:drop-shadow(0 0 20px rgba(120,180,255,.5));animation:none}
+.flame.off svg{animation:none}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.05,1.08) rotate(1.5deg)}}
+.num{font-family:Lora,Georgia,serif;font-size:84px;font-weight:700;line-height:1;margin-top:6px;color:var(--yel);text-shadow:0 0 24px rgba(255,214,70,.45)}
+.orange~.num{color:#ffa03c;text-shadow:0 0 24px rgba(255,138,42,.5)}
+.red~.num{color:#ff6a3c;text-shadow:0 0 26px rgba(255,50,30,.55)}
+.pause~.num{color:#9cc8ff;text-shadow:0 0 20px rgba(120,180,255,.5)}
+.off~.num{color:var(--ash);text-shadow:none}
+.lbl{font-size:18px;font-weight:700;letter-spacing:.04em;opacity:.9}
+.status{margin:16px auto 0;max-width:420px;font-size:18px}
+.status b{color:var(--gold)}
+.ice{margin:14px auto 0;display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(120,190,255,.12);border:1px solid rgba(120,190,255,.35);font-size:16px;color:#cfe8ff}
+.ice .s{font-size:22px;line-height:1}.ice .e{opacity:.25;filter:grayscale(1)}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;margin-top:20px}
+.card h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.today{display:flex;gap:18px;align-items:center}
+.ring{width:132px;height:132px;flex:none;position:relative}
+.ring #ringsvg,.ring svg{width:100%;height:100%}
+.ring svg{transform:rotate(-90deg)}
+.ring .t i{font-style:normal;color:#8fdc5c;font-weight:700;font-size:15px}
+.ring .t b{font-size:38px}
+.ring #tcrown{font-size:18px;line-height:1;margin-bottom:-2px}
+.ring .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .t b{font-size:32px;line-height:1}
+.ring .t span{font-size:13px;color:var(--muted)}
+.facts{font-size:16px}
+.facts div{margin:3px 0}
+.facts b{color:var(--gold)}
+.facts .m{color:var(--muted)}
+.ladder{margin-top:20px}
+.ladder .cap{font-size:14px;color:var(--muted);margin-bottom:8px}
+.ladder .cap b{color:var(--cream);font-size:16px}
+.bar{position:relative;height:14px;border-radius:7px;background:rgba(255,255,255,.1);margin:0 6px}
+.bar .fill{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:linear-gradient(90deg,#ffd84a,#ff8a2a 66%,#ff3b2a)}
+.bar .mk{position:absolute;top:-4px;width:3px;height:22px;border-radius:2px;background:rgba(255,255,255,.55)}
+.marks{position:relative;height:44px;margin:4px 6px 0}
+.marks div{position:absolute;transform:translateX(-50%);text-align:center;font-size:12px;color:var(--muted);line-height:1.2;white-space:nowrap}
+.marks svg{width:22px;height:30px;display:block;margin:0 auto}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.week .d{font-size:12px;color:var(--muted);margin-bottom:4px}
+.week .f{height:40px;display:flex;align-items:flex-end;justify-content:center;font-size:26px}
+.week .f svg{width:28px;height:40px}
+.week .f.no{opacity:.3}
+.week .f.some{opacity:.8}
+.week .fut .f{opacity:.12}
+.week .fut .d{opacity:.6}
+.week .n{font-size:12px;color:var(--muted)}
+.week .cur .d{color:var(--gold);font-weight:800}
+.mnav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.mnav b{font-size:18px}
+.mnav button{width:40px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:var(--cream);font-size:22px;line-height:1;cursor:pointer}
+.mnav button:disabled{opacity:.2;cursor:default}
+.cal{display:grid;grid-template-columns:repeat(7,1fr) 30px;gap:5px}
+.cal .wk{background:none;aspect-ratio:auto}
+.cal .wk svg{width:22px;height:30px}
+.cal .fut{background:rgba(255,255,255,.025);color:rgba(169,179,173,.45)}
+.cal>div{aspect-ratio:1;border-radius:8px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);position:relative}
+.cal .dn{position:absolute;left:4px;top:2px;font-size:10px;line-height:1;color:var(--muted)}
+.cal .ci{width:62%;height:78%;margin-top:6px;display:flex;align-items:flex-end;justify-content:center;font-size:24px;line-height:1.1}
+.cal .ci svg{width:100%;height:100%}
+/* фон — лёгкий тон огонька, без сплошной заливки */
+.cal .lit{background:rgba(255,214,74,.13)}
+.cal .lo{background:rgba(255,138,42,.15)}
+.cal .lr{background:rgba(255,59,42,.17)}
+.cal .pz{background:rgba(120,180,255,.14)}
+.cal .fz{background:rgba(226,178,80,.12)}
+.cal .rz{background:rgba(210,240,255,.11)}
+.cal .some .ci{opacity:.8}
+.cal .unk{background:transparent}
+.cal .lit .dn,.cal .lo .dn,.cal .lr .dn{color:var(--cream);font-weight:800}
+.clg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:13px;color:var(--muted)}
+.clg span{display:inline-flex;align-items:center;gap:4px}
+.clg i{display:inline-flex;width:16px;height:22px;align-items:flex-end;justify-content:center;font-style:normal;font-size:14px}
+.clg i svg{width:100%;height:100%}
+.cal .h{aspect-ratio:auto;background:none;font-weight:800}
+.cal .now{outline:2px solid var(--gold)}
+.legend .it{display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.legend .it:first-child{border-top:0;padding-top:0}
+.legend .ic{width:44px;height:58px;flex:none;display:flex;align-items:center;justify-content:center;font-size:32px}
+.legend .ic svg{width:100%;height:100%}
+.legend .tx{font-size:15px;color:var(--muted);line-height:1.4}
+.legend .tx b{display:block;color:var(--cream);font-size:17px}
+.legend .note{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(226,178,80,.1);border:1px solid rgba(226,178,80,.3);font-size:15px;line-height:1.45}
+.legend .note b{color:var(--gold)}
+.ranks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.rank{border-radius:14px;padding:12px 4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.rank .p{font-size:34px;line-height:1.1;filter:grayscale(1);opacity:.35}
+.rank .k{font-size:13px;font-weight:800;margin-top:2px}
+.rank .s{font-size:12px;color:var(--muted)}
+.rank.got{border:1.5px solid #ffcf4a;background:linear-gradient(160deg,rgba(255,207,74,.32),rgba(255,138,42,.16));
+ box-shadow:0 0 16px rgba(255,180,60,.4);animation:glow 2.6s ease-in-out infinite}
+.rank.got .p{filter:drop-shadow(0 0 8px rgba(255,207,74,.9));opacity:1;color:#ffe08a}
+.rank.got .k{color:#fff3c4}
+.rank.got .s{color:#ffd98a}
+@keyframes glow{50%{box-shadow:0 0 30px rgba(255,180,60,.75)}}
+.rank.next{border-style:dashed;border-color:rgba(226,178,80,.55)}
+.rank.next .p{opacity:.6}
+.rnext{margin-top:12px;text-align:center;font-size:15px;color:var(--muted)}
+.rnext b{color:var(--gold)}
+.row{display:flex;justify-content:space-between;gap:10px;margin:6px 0}
+.row b{color:var(--gold)}
+.gm{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.gm:first-child{border-top:0;padding-top:0}
+.gm svg.ic{width:34px;height:34px;flex:none}
+.gm .nm{flex:1;font-weight:800;font-size:18px}
+.gm .nm span{display:block;font-weight:600;font-size:13px;color:var(--muted)}
+.rs{display:flex;gap:6px}
+.rs b{display:inline-flex;align-items:center;gap:4px;font-size:15px}
+.sq{width:20px;height:20px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px;line-height:1}
+.sq.w{background:#81b64c}.sq.d{background:#8b8987}.sq.l{background:#e02828}
+.nog{color:var(--muted)}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0;margin:-18px 0 4px;background:linear-gradient(var(--deep) 80%,transparent)}
+.tabs button{padding:10px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--cream);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.tabs button.on{background:linear-gradient(160deg,rgba(255,207,74,.3),rgba(255,138,42,.16));border-color:#ffcf4a;color:#fff3c4}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.05);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;padding:7px 2px;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.on{background:rgba(226,178,80,.25);color:var(--cream)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.tile b{display:block;font-size:24px;line-height:1.15;color:var(--cream)}
+.tile span{font-size:13px;color:var(--muted)}
+.tile.wide{grid-column:1/-1}
+.chart{margin-top:12px}
+.chart svg{width:100%;height:110px;display:block}
+.gline{margin-top:10px;font-size:14px;color:var(--muted)}
+.gline b{color:var(--cream)}
+.bandrow{display:grid;grid-template-columns:92px 1fr 70px;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.bandrow .bt{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.bandrow .bt i{display:block;height:100%;border-radius:7px}
+.bandrow .v{text-align:right;font-weight:800}
+.bandrow .v small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.msum{display:flex;justify-content:space-around;text-align:center;margin-bottom:12px}
+.msum div{font-size:13px;color:var(--muted)}
+.msum b{display:block;font-size:26px;line-height:1.2;color:var(--cream)}
+.th{border-top:1px solid rgba(255,255,255,.08);padding:9px 0;cursor:pointer}
+.th:first-child{border-top:0}
+.th .r1{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center}
+.th .md{font-size:24px;text-align:center;line-height:1}
+.th .md.none{font-size:18px;color:var(--ash)}
+.th .nm{font-weight:800;font-size:16px;line-height:1.2}
+.th .pc{font-weight:800;font-size:16px;text-align:right}
+.th .pc small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.th .bt{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.08);margin:6px 0 0 38px}
+.th .bt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.th .bt u{position:absolute;top:-3px;width:2px;height:14px;background:rgba(255,255,255,.6);border-radius:1px}
+.th .hint{display:none;margin:8px 0 2px 38px;font-size:14px;color:var(--muted);line-height:1.4}
+.th .hint b{color:var(--gold)}
+.th.open .hint{display:block}
+.th.lk{opacity:.55;cursor:default}
+.mlg{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rec{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:11px 12px}
+.rec .e{font-size:22px;line-height:1}
+.rec b{display:block;font-size:26px;line-height:1.2;margin-top:4px;color:#ffe08a}
+.rec .l{font-size:13px;color:var(--cream);font-weight:700;line-height:1.25}
+.rec .d{font-size:12px;color:var(--muted);margin-top:2px}
+.rec.new{border-color:#ffcf4a;box-shadow:0 0 14px rgba(255,180,60,.35)}
+.rec.new:after{content:"НОВЫЙ!";position:absolute;right:8px;top:8px;font-size:10px;font-weight:900;letter-spacing:.05em;color:#16251d;background:#ffcf4a;border-radius:6px;padding:2px 5px}
+.goal{margin-top:10px}
+.goal .cap{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:5px}
+.goal .cap b{color:var(--cream)}
+.goal .bt{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.goal .bt i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff8a2a)}
+.mates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.mate{border-radius:12px;padding:10px 4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.25}
+.mate .i{font-size:26px;line-height:1.2}
+.mate.got{border-color:rgba(255,207,74,.6);background:linear-gradient(160deg,rgba(255,207,74,.18),rgba(255,138,42,.06))}
+.mate.got .i{color:#ffe08a}
+.mate:not(.got){color:var(--muted)}
+.mate:not(.got) .i{opacity:.35}
+.mate small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tabs" id="tabs"><button data-t="og" class="on">🔥 Огонёк</button><button data-t="st">📊 Статистика</button><button data-t="rc">🏅 Рекорды</button></div>
+  <div id="t-og">
+  <div class="hero">
+    <div class="flame off" id="flame"></div>
+    <div class="num" id="num">–</div>
+    <div class="lbl" id="lbl">дней подряд</div>
+    <div class="status" id="status">Загружаю…</div>
+    <div id="ice"></div>
+  </div>
+
+  <div class="card">
+    <h2>Сегодня</h2>
+    <div class="today">
+      <div class="ring"><div id="ringsvg"></div>
+        <div class="t"><span id="tcrown"></span><b id="tp">0</b><span id="tg"></span></div></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </div>
+
+  <div class="card"><h2>Партии сегодня</h2><div id="games"></div></div>
+
+  <div class="card"><h2>Неделя</h2><div class="week" id="week"></div></div>
+
+  <div class="card"><h2>Календарь</h2>
+    <div class="mnav"><button id="prev" aria-label="Предыдущий месяц">‹</button><b id="mname"></b><button id="next" aria-label="Следующий месяц">›</button></div>
+    <div class="cal" id="cal"></div>
+    <div style="margin-top:14px" id="sum"></div></div>
+
+  <div class="card"><h2>Звания огонька</h2><div class="ranks" id="ranks"></div><div class="rnext" id="rnext"></div></div>
+
+  <div class="card legend"><h2>Как горит огонёк</h2><div id="legend"></div></div>
+
+  </div>
+  <div id="t-st" hidden>
+    <div class="card"><h2>Итоги</h2>
+      <div class="seg" id="pseg"><button data-k="week">Неделя</button><button data-k="month" class="on">Месяц</button><button data-k="half">Полугодие</button><button data-k="year">Год</button></div>
+      <div class="mnav"><button id="pprev" aria-label="Назад">‹</button><b id="pname"></b><button id="pnext" aria-label="Вперёд">›</button></div>
+      <div class="tiles" id="ptiles"></div>
+      <div class="chart" id="pchart"></div>
+      <div class="gline" id="pgames"></div>
+    </div>
+    <div class="card"><h2>Время за задачами</h2><div class="tiles" id="ttiles"></div></div>
+    <div class="card"><h2>Мои темы</h2>
+      <div class="msum" id="msum"></div>
+      <div class="seg" id="tseg"><button data-f="all" class="on">Все</button><button data-f="med">Медали</button><button data-f="up">Прокачать</button><button data-f="lk">🔒</button></div>
+      <div id="tlist"></div>
+      <div class="mlg" id="mlg"></div>
+    </div>
+    <div class="card"><h2>Насколько сложные задачи</h2>
+      <div class="seg" id="dseg"><button data-k="all" class="on">Всё время</button><button data-k="d30">30 дней</button></div>
+      <div id="dlist"></div>
+      <div class="mlg">Рейтинг задачи на Lichess: чем больше, тем сложнее. Процент — сколько решено верно.</div>
+    </div>
+  </div>
+  <div id="t-rc" hidden>
+    <div class="card"><h2>Мои рекорды</h2><div class="recs" id="recs"></div></div>
+    <div class="card"><h2>Следующие цели</h2><div id="goals"></div></div>
+    <div class="card"><h2>Именные маты</h2><div class="msum" id="matesum"></div><div class="mates" id="mates"></div>
+      <div class="mlg">Мат открывается, когда решишь верно хотя бы одну задачу с ним.</div></div>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+const RANKS=[[3,"♙","Пешка"],[7,"♘","Конь"],[14,"♗","Слон"],[30,"♖","Ладья"],[60,"♕","Ферзь"],[100,"♔","Король"]];
+const WD=["Вс","Пн","Вт","Ср","Чт","Пт","Сб"];
+function pl(n,a,b,c){n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m==1?a:m>1&&m<5?b:c}
+function dd(s){const d=new Date(s+"T12:00:00Z");return d}
+// огонёк: lit — жёлтый (норма), orange — 20 верных, red — 30 верных с короной, pause — синий (долг), off — серый
+const PAL={lit:["#ffb21f","#ffd84a","#fff07a","#fff07a","#fffbe0"],orange:["#ff5a1f","#ff8a2a","#ffcf4a","#ffcf4a","#fff3c4"],
+  red:["#b3120f","#ff2d1a","#ff7a2a","#ff8a2a","#ffe08a"],pause:["#286edc","#5aa0ff","#bee1ff","#bee1ff","#f0f8ff"],
+  off:["#4d5651","#6e7873","#969e9a","#969e9a","#c8cdca"]};
+let FID=0;
+function flame(k){const c=PAL[k]||PAL.off,i="f"+(FID++);
+  const crown=k=="red"?`<linearGradient id="${i}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#e2a020"/></linearGradient>`:"";
+  return `<svg viewBox="0 -36 100 154"><defs>
+<linearGradient id="${i}a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>
+<linearGradient id="${i}b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[3]}"/><stop offset="1" stop-color="${c[4]}"/></linearGradient>${crown}</defs>
+<path fill="url(#${i}a)" d="M50 4C56 26 80 38 80 72c0 24-14 44-30 44S20 96 20 72c0-16 8-24 14-32 2 10 6 16 12 18C42 38 44 20 50 4z"/>
+<path fill="url(#${i}b)" d="M50 58c4 10 16 16 16 32 0 12-7 20-16 20s-16-8-16-20c0-8 4-12 7-16 1 5 3 8 6 9-1-9 0-16 3-25z"/>`+
+ (k=="red"?`<path fill="url(#${i}c)" stroke="#9a6a10" stroke-width="1.6" stroke-linejoin="round" d="M18 4 L21 -26 L35 -10 L50 -34 L65 -10 L79 -26 L82 4 Z"/>
+<rect x="18" y="0" width="64" height="7" rx="2" fill="#c98a18"/><circle cx="21" cy="-27" r="4" fill="#fff6c8"/><circle cx="50" cy="-35" r="4.4" fill="#fff6c8"/><circle cx="79" cy="-27" r="4" fill="#fff6c8"/><circle cx="50" cy="-6" r="3.6" fill="#ff3b2a"/>`:"")+`</svg>`}
+const vw=k=>k+" "+pl(k,"верная","верных","верных");
+function needTxt(n,w){if(w&&w>=n)return vw(w);return n+" "+pl(n,"задача","задачи","задач")+(w?" и "+vw(w):"")}
+
+fetch("../ogonek/data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
+  const G=D.goal, GW=D.goalW||0, LV=D.lvW||{2:20,3:30};
+  const fk=D.flame||D.mode;
+  const days=D.days.map(x=>({...x,lit:x.s=="done"||x.s=="repaid",pz:x.s=="debt",fz:x.s=="frozen",rz:x.s=="rest",iz:x.s=="ice"})), today=days[days.length-1];
+  const fl=document.getElementById("flame");fl.className="flame "+fk;fl.innerHTML=flame(fk);
+  document.getElementById("num").textContent=D.streak;
+  document.getElementById("lbl").textContent=pl(D.streak,"день","дня","дней")+(D.mode=="pause"?" · пауза":" подряд");
+  const dn=D.debts.reduce((a,x)=>a+x.n,0), dw=D.debts.reduce((a,x)=>a+(x.w||0),0);
+  const nn=D.todayLeft+dn, nw=(D.todayLeftW||0)+dw, plan=G+dn, planW=GW+dw;
+  const norm=GW?`${G} задач и ${GW} верных`:`${G} задач`;
+  const dm=s=>s.slice(8)+"."+s.slice(5,7);
+  let st;
+  if(D.todayRest) st="Сегодня заморозка ❄️ Родители дали выходной — огонёк в безопасности. <b>Отдыхай!</b>";
+  else if(D.todayFrozen) st="Сегодня турнир 🏆 Задачи отдыхают, огонёк в безопасности. <b>Удачи за доской!</b>";
+  else if(D.mode=="pause"){const x=D.debts[0];
+    st=`Огонёк на паузе. Долг: <b>${needTxt(dn,dw)}</b>`+(D.debts.length==1?` за ${dm(x.d)}`:"")+
+       ` — закрой до конца <b>${dm(x.until)}</b>, и огонёк снова загорится. `+
+       (D.ice?`Не закроешь — сгорит заморозка 🧊`:`Не закроешь — погаснет.`)}
+  else if(D.todayDone){const lv=D.todayLevel||1, w=D.todayW||0;
+    st=!GW?"Сегодня огонёк уже горит. <b>Так держать.</b>":
+      lv>=3?"👑 <b>Корона!</b> 30 верных — самый сильный огонёк. Ты красавчик!"+(D.iceToday?" <b>+1 заморозка 🧊</b>":""):
+      lv==2?`Сильный день — огонёк <b>оранжевый</b>! До короны ещё <b>${vw(LV[3]-w)}</b>.`:
+      `Норма есть — огонёк горит. До оранжевого ещё <b>${vw(LV[2]-w)}</b>.`}
+  else if(D.mode=="lit") st=`Осталось <b>${needTxt(nn,nw)}</b> — и огонёк продолжится.`;
+  else if(D.everLit) st=`Огонёк погас. Рекорд — <b>${D.best}</b>. <b>${norm}</b> сегодня — и начинаем новую серию.`;
+  else st=`<b>${norm}</b> за день — и огонёк загорится. Первый день серии — сегодня.`;
+  document.getElementById("status").innerHTML=st;
+  // заморозки за корону: 🧊 есть, бледная — пустой слот
+  const IM=D.iceMax||2, IC_=D.ice||0;
+  document.getElementById("ice").innerHTML=`<div class="ice"><span class="s">${"🧊".repeat(IC_)}<span class="e">${"🧊".repeat(Math.max(0,IM-IC_))}</span></span>`+
+    (IC_?`заморозки: ${IC_} из ${IM}`:`корона 👑 = заморозка`)+`</div>`;
+
+  const got=today.p+D.creditIn;
+  // кружок: внутри — верные цветными кругами (до 13 жёлтый, до 20 оранжевый, до 30 красный),
+  // снаружи — зелёные точки задач до нормы; в центре крупно верные, под ними «из N» (все задачи)
+  const tw=today.w, W1=planW||13, W2=LV[2]+dw, W3=LV[3]+dw;
+  const numc=tw>W2?"#ff6a4a":tw>W1?"#ffa040":"#ffd84a";   // цвет числа = цвет текущего круга
+  const tp=document.getElementById("tp");tp.textContent=D.todayFrozen?got:tw;tp.style.color=D.todayFrozen?"":numc;
+  document.getElementById("tg").innerHTML=D.todayRest?"заморозка ❄️":D.todayFrozen?"турнир 🏆":`<i>из ${got}</i>`;
+  const arc=(r,fr,col,wd)=>{const L=2*Math.PI*r;fr=Math.max(0,Math.min(1,fr));
+    return fr?`<circle cx="80" cy="80" r="${r}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linecap="round" stroke-dasharray="${fr*L} ${L}"/>`:""};
+  let rs=`<circle cx="80" cy="80" r="55" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13"/>`;
+  for(const [a,b,col] of [[0,W1,"#ffd84a"],[W1,W2,"#ff8a2a"],[W2,W3,"#ff3b2a"]])
+    if(tw>a) rs+=arc(55,(Math.min(tw,b)-a)/(b-a),col,13);
+  // снаружи — зелёная шкала задач до нормы (20 + долг)
+  rs+=`<circle cx="80" cy="80" r="73" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/>`+arc(73,got/plan,"#7ccf4a",7);
+  if(GW&&D.todayLevel>=3&&D.todayDone) document.getElementById("tcrown").textContent="👑";
+  document.getElementById("ringsvg").innerHTML=D.todayFrozen?"":`<svg viewBox="0 0 160 160">${rs}</svg>`;
+  document.getElementById("facts").innerHTML=
+    (D.creditIn?`<div>Запас со вчера: <b>${D.creditIn}</b></div>`:"")+
+    (D.todayFrozen?"":GW?(nn||nw?`<div>Осталось: <b>${needTxt(nn,nw)}</b></div>`:`<div>Норма есть ✅</div>`):"")+
+    (dn||dw?`<div>Из них долг: <b>${needTxt(dn,dw)}</b></div>`:"")+
+    (D.best?`<div class="m">Рекорд серии: ${D.best} ${pl(D.best,"день","дня","дней")}</div>`:"");
+
+
+  const IC={
+   bullet:'<svg class="ic" viewBox="0 0 32 32"><g transform="rotate(45 16 16)"><path d="M11 27V14c0-5 2.2-9.5 5-11 2.8 1.5 5 6 5 11v13z" fill="#e6b54a"/><rect x="10" y="23" width="12" height="5" rx="1.2" fill="#c9952f"/><path d="M13 14c0-3.5 1.2-6.6 3-8" stroke="#fff3c4" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/></g></svg>',
+   blitz:'<svg class="ic" viewBox="0 0 32 32"><path d="M18.5 2 6 18h8.2L12 30 26 12.6h-8.4z" fill="#f2c94c" stroke="#d9a520" stroke-width="1.2" stroke-linejoin="round"/></svg>',
+   rapid:'<svg class="ic" viewBox="0 0 32 32"><rect x="13" y="1.5" width="6" height="3.5" rx="1" fill="#6e9a3c"/><path d="M24.5 7.5l2.3-2.3" stroke="#6e9a3c" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="18" r="11.5" fill="#81b64c"/><circle cx="16" cy="18" r="8.6" fill="#f4f8ef"/><path d="M16 18V11.5" stroke="#4d7a25" stroke-width="2.4" stroke-linecap="round"/><path d="M16 18l4 2.6" stroke="#4d7a25" stroke-width="2.4" stroke-linecap="round"/></svg>'};
+  const NM={bullet:"Пуля",blitz:"Блиц",rapid:"Рапид"};
+  const gr=today.gr||{};const rows=["bullet","blitz","rapid"].filter(k=>gr[k]).map(k=>{
+    const [w,d,l]=gr[k],n=w+d+l;
+    const chip=(c,sym,v)=>v?`<b><span class="sq ${c}">${sym}</span>${v}</b>`:"";
+    return `<div class="gm">${IC[k]}<div class="nm">${NM[k]}<span>${n} ${pl(n,"партия","партии","партий")}</span></div><div class="rs">${chip("w","+",w)}${chip("d","=",d)}${chip("l","−",l)}</div></div>`});
+  document.getElementById("games").innerHTML=rows.join("")||'<div class="nog">Сегодня ещё не играл</div>';
+
+  const kindOf=x=>x.lit?({2:"orange",3:"red"}[x.lv]||"lit"):x.pz?"pause":"off";
+  const byD=Object.fromEntries(days.map(x=>[x.d,x]));
+  const iso=t=>new Date(t).toISOString().slice(0,10), DAY=864e5, T0=dd(today.d).getTime();
+  const icon=x=>x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":flame(kindOf(x));
+  // неделя — с понедельника по воскресенье текущей недели
+  const mon=T0-((dd(today.d).getUTCDay()+6)%7)*DAY;
+  document.getElementById("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{
+    const d=iso(mon+i*DAY), x=byD[d], nm=WD[(i+1)%7];
+    if(!x||d>today.d) return `<div class="fut"><div class="d">${nm}</div><div class="f">${flame("off")}</div><div class="n">&nbsp;</div></div>`;
+    return `<div class="${d==today.d?"cur":""}"><div class="d">${nm}</div><div class="f ${x.lit||x.pz||x.fz||x.rz||x.iz?"":x.p>0?"some":"no"}">${icon(x)}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
+
+  const L=[
+    ["off",`Серый — не горит`,`Чтобы зажечь, реши за день <b style="display:inline;font-size:15px;color:var(--gold)">20 задач</b>, и чтобы <b style="display:inline;font-size:15px;color:var(--gold)">13</b> из них были верными.`],
+    ["lit",`Жёлтый — норма`,`20 задач и 13 верных. Огонёк горит, серия растёт.`],
+    ["orange",`Оранжевый — сильный день`,`20 верных задач за день.`],
+    ["red",`Красный с короной — максимум`,`30 верных задач за день. Самый сильный огонёк!`],
+    ["pause",`Синий — пауза`,`Вчера норма не набралась — это долг. У тебя 2 дня, чтобы его решить: решил — огонёк снова горит, не решил — гаснет.`],
+    ["🏆",`Кубок — турнир`,`В день турнира задачи можно не решать: огонёк не гаснет.`],
+    ["❄️",`Снежинка — выходной`,`Выходной, который дают только мама или папа: поход, поездка, болезнь. Задачи можно не решать — огонёк не гаснет, но и серия в этот день не растёт.`],
+    ["🧊",`Заморозка — за корону`,`Каждая корона 👑 (30 верных за день) даёт заморозку, копить можно <b style="display:inline;font-size:15px;color:#cfe8ff">две</b>. Если долг не закрыт за 2 дня, вместо огонька сгорает заморозка — серия живёт дальше. В календаре такой день — 🧊.`]];
+  document.getElementById("legend").innerHTML=L.map(([k,t,s])=>
+    `<div class="it"><div class="ic">${PAL[k]?flame(k):k}</div><div class="tx"><b>${t}</b>${s}</div></div>`).join("")+
+    `<div class="note">Важно: нужны <b>оба</b> условия. 12 верных из 12 — молодец, но норма — <b>20 задач</b>. А 20 задач и 10 верных — значит, реши ещё несколько, пока не будет <b>13 верных</b>.<br>Каждый день считается с нуля: лишние задачи на завтра не переносятся.</div>`;
+
+  const ri=RANKS.findIndex(r=>D.best<r[0]);
+  document.getElementById("ranks").innerHTML=RANKS.map((r,i)=>{
+    const got=D.best>=r[0];return `<div class="rank ${got?"got":i==ri?"next":""}"><div class="p">${r[1]}</div><div class="k">${r[2]}</div><div class="s">${r[0]} ${pl(r[0],"день","дня","дней")}</div></div>`}).join("");
+  if(ri>=0){const r=RANKS[ri], left=r[0]-D.streak;
+    document.getElementById("rnext").innerHTML=left>0?`До звания «${r[2]}» — ещё <b>${left} ${pl(left,"день","дня","дней")}</b> огонька подряд`:""}
+  else document.getElementById("rnext").innerHTML="Все звания собраны! 👑";
+
+  // календарь по месяцам; справа — огонёк за неделю, где огонёк горел каждый день
+  const MN=["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
+  const MP=["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"];
+  const td=dd(today.d), first=dd(days[0].d);
+  let cy=td.getUTCFullYear(), cmo=td.getUTCMonth();
+  const okDay=x=>x&&(x.lit||x.fz||x.rz||x.iz);
+  function drawCal(){
+    const m0=Date.UTC(cy,cmo,1), n=new Date(Date.UTC(cy,cmo+1,0)).getUTCDate(), off=(new Date(m0).getUTCDay()+6)%7;
+    document.getElementById("mname").textContent=MN[cmo]+" "+cy;
+    document.getElementById("prev").disabled=cy*12+cmo<=first.getUTCFullYear()*12+first.getUTCMonth();
+    document.getElementById("next").disabled=cy*12+cmo>=td.getUTCFullYear()*12+td.getUTCMonth();
+    let h=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<div class="h">${x}</div>`).join("")+`<div class="h"></div>`;
+    const weeks=Math.ceil((off+n)/7);
+    for(let w=0;w<weeks;w++){
+      const ws=m0+(w*7-off)*DAY, wdays=[0,1,2,3,4,5,6].map(i=>iso(ws+i*DAY));
+      for(const d of wdays){
+        const inM=d.slice(0,7)==iso(m0).slice(0,7), x=byD[d];
+        if(!inM){h+=`<div class="unk"></div>`;continue}
+        const c=d>today.d?"fut":!x||!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.rz||x.iz?"rz":x.pz?"pz":x.p>0?"some":"";
+        const ic=!x||d>today.d?"":x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":x.lit?flame(kindOf(x)):x.pz?flame("pause"):x.p>0?flame("off"):"";
+        h+=`<div class="${c} ${d==today.d?"now":""}" title="${x?d+": "+x.p+", верно "+x.w:d}"><span class="dn">${+d.slice(8)}</span>${ic?`<span class="ci">${ic}</span>`:""}</div>`}
+      const full=wdays.every(d=>d<=today.d&&okDay(byD[d]))&&wdays.some(d=>byD[d].lit);
+      h+=`<div class="wk" title="${full?"вся неделя с огоньком":""}">${full?flame("orange"):""}</div>`}
+    document.getElementById("cal").innerHTML=h;
+    const m=days.filter(x=>x.d.slice(0,7)==iso(m0).slice(0,7));
+    const sum=m.reduce((a,x)=>a+x.p,0), sw=m.reduce((a,x)=>a+x.w,0), lit=m.filter(x=>x.lit).length;
+    document.getElementById("sum").innerHTML=`<div class="row"><span>Задач в ${MP[cmo]}</span><b>${sum}</b></div><div class="row"><span>Из них верных</span><b>${sw}</b></div><div class="row"><span>Дней с огоньком</span><b>${lit} из ${m.length}</b></div>`}
+  document.getElementById("prev").onclick=()=>{if(--cmo<0){cmo=11;cy--}drawCal()};
+  document.getElementById("next").onclick=()=>{if(++cmo>11){cmo=0;cy++}drawCal()};
+  drawCal();
+  document.getElementById("foot").textContent="Обновлено "+D.updated;
+}).catch(()=>{document.getElementById("status").textContent="Не получилось загрузить данные, обнови страницу."});
+</script>
+<script>
+(()=>{
+const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m==1?a:m>1&&m<5?b:c};
+const MD={bronze:"🥉",silver:"🥈",gold:"🥇",diamond:"💎"};
+const MDN={bronze:"бронза",silver:"серебро",gold:"золото",diamond:"бриллиант"};
+const MDG={bronze:"бронзы",silver:"серебра",gold:"золота",diamond:"бриллианта"};
+const dur=ms=>{const m=Math.round(ms/60000);if(m<60)return m+" мин";const h=Math.floor(m/60),r=m%60;return h+" ч"+(r?" "+r+" мин":"")};
+const hrs=ms=>(ms/3.6e6).toFixed(ms<36e6?1:0).replace(".",",")+" ч";
+const dm=s=>s?s.slice(8)+"."+s.slice(5,7):"";
+const col=a=>a>=70?"#7ccf4a":a>=60?"#ffd84a":"#ff6a4a";
+const $=id=>document.getElementById(id);
+let S=null;
+// вкладки
+const tabs=[...document.querySelectorAll("#tabs button")];
+function show(t){tabs.forEach(b=>b.classList.toggle("on",b.dataset.t==t));
+  $("t-og").hidden=t!="og";$("t-st").hidden=t!="st";$("t-rc").hidden=t!="rc";
+  if(t!="og"&&!S) load();
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+  window.scrollTo(0,0)}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+function load(){fetch("stats.json?t="+Date.now()).then(r=>r.json()).then(x=>{S=x;draw()})
+  .catch(()=>{$("ptiles").textContent="Не получилось загрузить статистику, обнови страницу."})}
+
+// ---------- итоги по периодам
+let pk="month",pi=-1;
+function drawPeriod(){
+  const L=S.periods[pk];if(pi<0||pi>=L.length)pi=L.length-1;const p=L[pi];
+  $("pname").textContent=p.label;$("pprev").disabled=pi<=0;$("pnext").disabled=pi>=L.length-1;
+  document.querySelectorAll("#pseg button").forEach(b=>b.classList.toggle("on",b.dataset.k==pk));
+  const T=[[p.n,pl(p.n,"задача","задачи","задач")],[p.acc==null?"—":p.acc+"%","верных"],[p.t?dur(p.t):"—","за задачами"],
+    [p.lit,pl(p.lit,"день","дня","дней")+" с огоньком"],[p.crowns+" 👑",pl(p.crowns,"корона","короны","корон")],[p.active+" из "+p.days,"дней с задачами"]];
+  $("ptiles").innerHTML=T.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("")+
+    (p.top?`<div class="tile wide"><span>⭐ Тема ${pk=="week"?"недели":pk=="month"?"месяца":pk=="half"?"полугодия":"года"}</span><b>${p.top.name}</b><span>${p.top.acc}% верных из ${p.top.n}</span></div>`:"");
+  const B=p.bars,mx=Math.max(1,...B.map(x=>x.n)),w=100/B.length;
+  $("pchart").innerHTML=B.length?`<svg viewBox="0 0 100 60" preserveAspectRatio="none">${B.map((x,i)=>{const h=x.n/mx*46;
+    return `<rect x="${i*w+w*.15}" y="${50-h}" width="${w*.7}" height="${Math.max(h,.6)}" rx="${Math.min(1.2,w*.2)}" fill="${x.n?"#ff9a3a":"rgba(255,255,255,.12)"}"/>`}).join("")}
+    ${B.map((x,i)=>(B.length<=12||i%5==0||i==B.length-1)?`<text x="${i*w+w/2}" y="58" font-size="${B.length>12?3.6:4.2}" fill="#a9b3ad" text-anchor="middle">${x.l}</text>`:"").join("")}</svg>`:"";
+  const NM={bullet:"Пуля",blitz:"Блиц",rapid:"Рапид"},g=p.games||{};
+  const gs=Object.keys(NM).filter(k=>g[k]).map(k=>`${NM[k]} <b>${g[k][0]+g[k][1]+g[k][2]}</b>: +${g[k][0]} =${g[k][1]} −${g[k][2]}`);
+  $("pgames").innerHTML=gs.length?"♟ Партии: "+gs.join(" · "):""}
+document.querySelectorAll("#pseg button").forEach(b=>b.onclick=()=>{pk=b.dataset.k;pi=-1;drawPeriod()});
+$("pprev").onclick=()=>{pi--;drawPeriod()};$("pnext").onclick=()=>{pi++;drawPeriod()};
+
+// ---------- темы
+let tf="all";
+function themeRow(t){
+  const nx=t.next;let hint="";
+  if(nx){const parts=[];if(nx.n)parts.push(`ещё <b>${nx.n} ${pl(nx.n,"задача","задачи","задач")}</b>`);
+    if(nx.accLeft)parts.push(`поднять точность до <b>${nx.acc}%</b> (сейчас ${t.acc}%)`);
+    hint=`До ${MD[nx.medal]} ${MDG[nx.medal]}: `+(parts.length?parts.join(" и "):"<b>уже всё есть — медаль появится со следующей задачей!</b>")}
+  else hint="Высшая медаль! 💎";
+  if(t.medal)hint+=`<br>${MD[t.medal]} ${MDN[t.medal]} — с ${dm(t.medalAt)}`;
+  hint+=`<br>Точность считается по последним ${Math.min(t.n,S.accWindow)} задачам темы (за всё время — ${t.accAll}%).`;
+  return `<div class="th" onclick="this.classList.toggle('open')"><div class="r1"><div class="md ${t.medal?"":"none"}">${t.medal?MD[t.medal]:"○"}</div>
+    <div class="nm">${t.name}</div><div class="pc" style="color:${col(t.acc)}">${t.acc}%<small>${t.n} ${pl(t.n,"задача","задачи","задач")}</small></div></div>
+    <div class="bt"><i style="width:${t.acc}%;background:${col(t.acc)}"></i>${nx?`<u style="left:${nx.acc}%" title="нужно для медали"></u>`:""}</div>
+    <div class="hint">${hint}</div></div>`}
+function drawThemes(){
+  document.querySelectorAll("#tseg button").forEach(b=>b.classList.toggle("on",b.dataset.f==tf));
+  const c={};S.themes.forEach(t=>{if(t.medal)c[t.medal]=(c[t.medal]||0)+1});
+  $("msum").innerHTML=["diamond","gold","silver","bronze"].filter(k=>k!="diamond"||c[k]).map(k=>`<div><b>${MD[k]} ${c[k]||0}</b>${MDN[k]}</div>`).join("")+
+    `<div><b>${S.locked.length}</b>закрыто</div>`;
+  let h;
+  if(tf=="lk") h=S.locked.map(t=>`<div class="th lk"><div class="r1"><div class="md">🔒</div><div class="nm">${t.name}</div>
+     <div class="pc"><small>${t.n?`решено ${t.n}, `:""}ещё ${t.left}</small></div></div></div>`).join("")||'<div class="nog">Все темы открыты!</div>';
+  else{const L=S.themes.filter(t=>tf=="all"||(tf=="med"?t.medal:t.acc<60));
+    h=L.map(themeRow).join("")||`<div class="nog">${tf=="up"?"Слабых тем нет — красавчик!":"Медалей пока нет"}</div>`}
+  $("tlist").innerHTML=h;
+  $("mlg").innerHTML=`Медали: `+S.tiers.map(x=>`${MD[x.k]} ${x.n} задач и ${x.acc}%`).join(" · ")+
+    `. Процент — по последним ${S.accWindow} задачам темы. Взятую медаль не отбирают. Тема открывается с ${S.openAt} задач. Белая чёрточка на полоске — точность, нужная для следующей медали. Нажми на тему — покажу, что осталось.`}
+document.querySelectorAll("#tseg button").forEach(b=>b.onclick=()=>{tf=b.dataset.f;drawThemes()});
+
+// ---------- сложность
+let dk="all";
+function drawDiff(){document.querySelectorAll("#dseg button").forEach(b=>b.classList.toggle("on",b.dataset.k==dk));
+  $("dlist").innerHTML=S.diff[dk].map(b=>`<div class="bandrow"><span>${b.name}</span><div class="bt">${b.acc!=null?`<i style="width:${b.acc}%;background:${col(b.acc)}"></i>`:""}</div>
+   <div class="v" style="color:${b.acc!=null?col(b.acc):""}">${b.acc!=null?b.acc+"%":"—"}<small>${b.n} ${pl(b.n,"задача","задачи","задач")}</small></div></div>`).join("")}
+document.querySelectorAll("#dseg button").forEach(b=>b.onclick=()=>{dk=b.dataset.k;drawDiff()});
+
+// ---------- рекорды
+function drawRecords(){const R=S.records,mN=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  const dd=s=>s?(+s.slice(8))+" "+mN[+s.slice(5,7)-1]:"";
+  const wk=s=>{if(!s)return"";const a=new Date(s+"T00:00:00Z"),b=new Date(a.getTime()+6*864e5);return"неделя с "+dd(s)};
+  const L=[["hardest","🎯","Самая сложная решённая задача",v=>v,r=>dd(r.d)],
+    ["day_n","🧩","Больше всего задач за день",v=>v,r=>dd(r.d)],["day_w","✅","Больше всего верных за день",v=>v,r=>dd(r.d)],
+    ["run","🔗","Верных подряд",v=>v,r=>dd(r.d)],["sniper","🏹","Снайпер: верных подряд сложнее 2400",v=>v,r=>dd(r.d)],
+    ["day_t","⏱","Дольше всего за задачами",v=>dur(v),r=>dd(r.d)],["week_n","📅","Лучшая неделя",v=>v+" задач",r=>wk(r.d)],
+    ["month_n","🗓","Лучший месяц",v=>v+" задач",r=>r.label],["streak","🔥","Самый длинный огонёк",v=>v+" "+pl(v,"день","дня","дней"),r=>""],
+    ["crowns_week","👑","Корон за неделю",v=>v,r=>wk(r.d)],["crowns_month","👑","Корон за месяц",v=>v,r=>r.label]];
+  $("recs").innerHTML=L.filter(x=>R[x[0]]&&R[x[0]].v).map(([k,e,l,fv,fd])=>{const r=R[k];
+    return `<div class="rec ${r.new?"new":""}"><div class="e">${e}</div><b>${fv(r.v)}</b><div class="l">${l}</div><div class="d">${fd(r)||"&nbsp;"}</div></div>`}).join("")+
+    (S.firstMedal&&Object.keys(S.firstMedal).length?`<div class="rec" style="grid-column:1/-1"><div class="l">Первые медали</div><div class="d">${
+      ["bronze","silver","gold","diamond"].filter(k=>S.firstMedal[k]).map(k=>`${MD[k]} ${S.firstMedal[k].theme} — ${dd(S.firstMedal[k].d)}`).join("<br>")}</div></div>`:"");
+  // цели: круглые числа
+  const nextOf=(v,steps)=>steps.find(s=>s>v)||Math.ceil((v+1)/5000)*5000;
+  const tn=S.total.n,th=S.time.all/3.6e6,gn=nextOf(tn,[100,250,500,1000,1500,2000,3000,5000,7500,10000]),gh=nextOf(th,[10,25,50,75,100,150,200,300,500]);
+  const ng=S.themes.find(t=>t.next&&t.next.medal=="gold"&&!t.next.n)||S.themes.filter(t=>t.next).sort((a,b)=>(a.next.n+a.next.accLeft*3)-(b.next.n+b.next.accLeft*3))[0];
+  const G=[[`🧩 Всего задач`,tn,gn,`${tn} из ${gn}`],[`⏱ Часов за задачами`,th,gh,`${th.toFixed(1).replace(".",",")} из ${gh}`]];
+  $("goals").innerHTML=G.map(([l,v,g,t])=>`<div class="goal"><div class="cap"><span>${l}</span><b>${t}</b></div><div class="bt"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join("")+
+    (ng?`<div class="goal"><div class="cap"><span>Ближайшая медаль</span><b>${MD[ng.next.medal]} ${ng.name}</b></div><div class="mlg" style="margin-top:2px">${
+      [ng.next.n?`ещё ${ng.next.n} ${pl(ng.next.n,"задача","задачи","задач")}`:"",ng.next.accLeft?`точность ${ng.next.acc}% (сейчас ${ng.acc}%)`:""].filter(Boolean).join(" и ")||"почти есть!"}</div></div>`:"")+
+    `<div class="mlg">Всего с ${dd(S.total.since)}: ${tn} ${pl(tn,"задача","задачи","задач")}, верно ${S.total.acc}%.</div>`;
+  const got=S.mates.filter(m=>m.at).length;
+  $("matesum").innerHTML=`<div><b>${got} из ${S.mates.length}</b>открыто</div>`;
+  $("mates").innerHTML=S.mates.map(m=>`<div class="mate ${m.at?"got":""}"><div class="i">${m.at?"♚":"🔒"}</div>${m.name}${m.at?`<small>${dm(m.at)}</small>`:""}</div>`).join("")}
+
+function draw(){drawPeriod();drawThemes();drawDiff();drawRecords();
+  const T=S.time;$("ttiles").innerHTML=[[T.yest,"вчера"],[T.week,"эта неделя"],[T.month,"этот месяц"],[T.all,"всего с "+dm(T.since)]]
+    .map(([v,s])=>`<div class="tile"><b>${v?dur(v):"—"}</b><span>${s}</span></div>`).join("")}
+const h=location.hash.slice(1);if(h=="st"||h=="rc")show(h);
+})();
+</script>
+</body>
+</html>
