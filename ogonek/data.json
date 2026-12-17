@@ -1,5 +1,5 @@
 {
- "updated": "17.12 15:05",
+ "updated": "17.12 15:15",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -21,6 +21,13 @@
  "creditIn": 0,
  "creditOut": 0,
  "everLit": true,
+ "ice": 1,
+ "iceMax": 2,
+ "iceGot": [
+  "2026-12-17"
+ ],
+ "iceUsed": [],
+ "iceToday": true,
  "widget": {
   "text": "👑 7",
   "icon": "👑",
@@ -29,7 +36,8 @@
   "color": "#ff3b2a",
   "full": "👑 7\nкорона! 👑",
   "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_red.png",
-  "num": "7"
+  "num": "7",
+  "ice": "🧊"
  },
  "todayRest": false,
  "days": [
@@ -1211,8 +1219,16 @@
    "d": "2026-12-17",
    "p": 44,
    "w": 31,
-   "g": {},
-   "gr": {},
+   "g": {
+    "bullet": 4
+   },
+   "gr": {
+    "bullet": [
+     3,
+     0,
+     1
+    ]
+   },
    "known": true,
    "s": "done",
    "lv": 3
