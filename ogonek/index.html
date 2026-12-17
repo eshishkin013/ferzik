@@ -31,6 +31,8 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 .lbl{font-size:18px;font-weight:700;letter-spacing:.04em;opacity:.9}
 .status{margin:16px auto 0;max-width:420px;font-size:18px}
 .status b{color:var(--gold)}
+.ice{margin:14px auto 0;display:inline-flex;gap:8px;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(120,190,255,.12);border:1px solid rgba(120,190,255,.35);font-size:16px;color:#cfe8ff}
+.ice .s{font-size:22px;line-height:1}.ice .e{opacity:.25;filter:grayscale(1)}
 .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:20px;margin-top:20px}
 .card h2{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
 .today{display:flex;gap:18px;align-items:center}
@@ -139,6 +141,7 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
     <div class="num" id="num">–</div>
     <div class="lbl" id="lbl">дней подряд</div>
     <div class="status" id="status">Загружаю…</div>
+    <div id="ice"></div>
   </div>
 
   <div class="card">
@@ -190,7 +193,7 @@ function needTxt(n,w){if(w&&w>=n)return vw(w);return n+" "+pl(n,"задача","
 fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const G=D.goal, GW=D.goalW||0, LV=D.lvW||{2:20,3:30};
   const fk=D.flame||D.mode;
-  const days=D.days.map(x=>({...x,lit:x.s=="done"||x.s=="repaid",pz:x.s=="debt",fz:x.s=="frozen",rz:x.s=="rest"})), today=days[days.length-1];
+  const days=D.days.map(x=>({...x,lit:x.s=="done"||x.s=="repaid",pz:x.s=="debt",fz:x.s=="frozen",rz:x.s=="rest",iz:x.s=="ice"})), today=days[days.length-1];
   const fl=document.getElementById("flame");fl.className="flame "+fk;fl.innerHTML=flame(fk);
   document.getElementById("num").textContent=D.streak;
   document.getElementById("lbl").textContent=pl(D.streak,"день","дня","дней")+(D.mode=="pause"?" · пауза":" подряд");
@@ -203,16 +206,21 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   else if(D.todayFrozen) st="Сегодня турнир 🏆 Задачи отдыхают, огонёк в безопасности. <b>Удачи за доской!</b>";
   else if(D.mode=="pause"){const x=D.debts[0];
     st=`Огонёк на паузе. Долг: <b>${needTxt(dn,dw)}</b>`+(D.debts.length==1?` за ${dm(x.d)}`:"")+
-       ` — закрой до конца <b>${dm(x.until)}</b>, и огонёк снова загорится. Не закроешь — погаснет.`}
+       ` — закрой до конца <b>${dm(x.until)}</b>, и огонёк снова загорится. `+
+       (D.ice?`Не закроешь — сгорит заморозка 🧊`:`Не закроешь — погаснет.`)}
   else if(D.todayDone){const lv=D.todayLevel||1, w=D.todayW||0;
     st=!GW?"Сегодня огонёк уже горит. <b>Так держать.</b>":
-      lv>=3?"👑 <b>Корона!</b> 30 верных — самый сильный огонёк. Ты красавчик!":
+      lv>=3?"👑 <b>Корона!</b> 30 верных — самый сильный огонёк. Ты красавчик!"+(D.iceToday?" <b>+1 заморозка 🧊</b>":""):
       lv==2?`Сильный день — огонёк <b>оранжевый</b>! До короны ещё <b>${vw(LV[3]-w)}</b>.`:
       `Норма есть — огонёк горит. До оранжевого ещё <b>${vw(LV[2]-w)}</b>.`}
   else if(D.mode=="lit") st=`Осталось <b>${needTxt(nn,nw)}</b> — и огонёк продолжится.`;
   else if(D.everLit) st=`Огонёк погас. Рекорд — <b>${D.best}</b>. <b>${norm}</b> сегодня — и начинаем новую серию.`;
   else st=`<b>${norm}</b> за день — и огонёк загорится. Первый день серии — сегодня.`;
   document.getElementById("status").innerHTML=st;
+  // заморозки за корону: 🧊 есть, бледная — пустой слот
+  const IM=D.iceMax||2, IC_=D.ice||0;
+  document.getElementById("ice").innerHTML=`<div class="ice"><span class="s">${"🧊".repeat(IC_)}<span class="e">${"🧊".repeat(Math.max(0,IM-IC_))}</span></span>`+
+    (IC_?`заморозки: ${IC_} из ${IM}`:`корона 👑 = заморозка`)+`</div>`;
 
   const got=today.p+D.creditIn;
   // кружок: внутри — верные цветными кругами (до 13 жёлтый, до 20 оранжевый, до 30 красный),
@@ -251,13 +259,13 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const kindOf=x=>x.lit?({2:"orange",3:"red"}[x.lv]||"lit"):x.pz?"pause":"off";
   const byD=Object.fromEntries(days.map(x=>[x.d,x]));
   const iso=t=>new Date(t).toISOString().slice(0,10), DAY=864e5, T0=dd(today.d).getTime();
-  const icon=x=>x.fz?"🏆":x.rz?"❄️":flame(kindOf(x));
+  const icon=x=>x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":flame(kindOf(x));
   // неделя — с понедельника по воскресенье текущей недели
   const mon=T0-((dd(today.d).getUTCDay()+6)%7)*DAY;
   document.getElementById("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{
     const d=iso(mon+i*DAY), x=byD[d], nm=WD[(i+1)%7];
     if(!x||d>today.d) return `<div class="fut"><div class="d">${nm}</div><div class="f">${flame("off")}</div><div class="n">&nbsp;</div></div>`;
-    return `<div class="${d==today.d?"cur":""}"><div class="d">${nm}</div><div class="f ${x.lit||x.pz||x.fz||x.rz?"":x.p>0?"some":"no"}">${icon(x)}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
+    return `<div class="${d==today.d?"cur":""}"><div class="d">${nm}</div><div class="f ${x.lit||x.pz||x.fz||x.rz||x.iz?"":x.p>0?"some":"no"}">${icon(x)}</div><div class="n">${x.known?x.p+(x.d>="2026-12-11"&&x.p?"·"+x.w:""):"·"}</div></div>`}).join("");
 
   const L=[
     ["off",`Серый — не горит`,`Чтобы зажечь, реши за день <b style="display:inline;font-size:15px;color:var(--gold)">20 задач</b>, и чтобы <b style="display:inline;font-size:15px;color:var(--gold)">13</b> из них были верными.`],
@@ -266,7 +274,8 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
     ["red",`Красный с короной — максимум`,`30 верных задач за день. Самый сильный огонёк!`],
     ["pause",`Синий — пауза`,`Вчера норма не набралась — это долг. У тебя 2 дня, чтобы его решить: решил — огонёк снова горит, не решил — гаснет.`],
     ["🏆",`Кубок — турнир`,`В день турнира задачи можно не решать: огонёк не гаснет.`],
-    ["❄️",`Снежинка — заморозка`,`Выходной, который дают только мама или папа: поход, поездка, болезнь. Задачи можно не решать — огонёк не гаснет, но и серия в этот день не растёт.`]];
+    ["❄️",`Снежинка — выходной`,`Выходной, который дают только мама или папа: поход, поездка, болезнь. Задачи можно не решать — огонёк не гаснет, но и серия в этот день не растёт.`],
+    ["🧊",`Заморозка — за корону`,`Каждая корона 👑 (30 верных за день) даёт заморозку, копить можно <b style="display:inline;font-size:15px;color:#cfe8ff">две</b>. Если долг не закрыт за 2 дня, вместо огонька сгорает заморозка — серия живёт дальше. В календаре такой день — 🧊.`]];
   document.getElementById("legend").innerHTML=L.map(([k,t,s])=>
     `<div class="it"><div class="ic">${PAL[k]?flame(k):k}</div><div class="tx"><b>${t}</b>${s}</div></div>`).join("")+
     `<div class="note">Важно: нужны <b>оба</b> условия. 12 верных из 12 — молодец, но норма — <b>20 задач</b>. А 20 задач и 10 верных — значит, реши ещё несколько, пока не будет <b>13 верных</b>.<br>Каждый день считается с нуля: лишние задачи на завтра не переносятся.</div>`;
@@ -283,7 +292,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const MP=["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"];
   const td=dd(today.d), first=dd(days[0].d);
   let cy=td.getUTCFullYear(), cmo=td.getUTCMonth();
-  const okDay=x=>x&&(x.lit||x.fz||x.rz);
+  const okDay=x=>x&&(x.lit||x.fz||x.rz||x.iz);
   function drawCal(){
     const m0=Date.UTC(cy,cmo,1), n=new Date(Date.UTC(cy,cmo+1,0)).getUTCDate(), off=(new Date(m0).getUTCDay()+6)%7;
     document.getElementById("mname").textContent=MN[cmo]+" "+cy;
@@ -296,8 +305,8 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
       for(const d of wdays){
         const inM=d.slice(0,7)==iso(m0).slice(0,7), x=byD[d];
         if(!inM){h+=`<div class="unk"></div>`;continue}
-        const c=d>today.d?"fut":!x||!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.rz?"rz":x.pz?"pz":x.p>0?"some":"";
-        const ic=!x||d>today.d?"":x.fz?"🏆":x.rz?"❄️":x.lit?flame(kindOf(x)):x.pz?flame("pause"):x.p>0?flame("off"):"";
+        const c=d>today.d?"fut":!x||!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.rz||x.iz?"rz":x.pz?"pz":x.p>0?"some":"";
+        const ic=!x||d>today.d?"":x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":x.lit?flame(kindOf(x)):x.pz?flame("pause"):x.p>0?flame("off"):"";
         h+=`<div class="${c} ${d==today.d?"now":""}" title="${x?d+": "+x.p+", верно "+x.w:d}"><span class="dn">${+d.slice(8)}</span>${ic?`<span class="ci">${ic}</span>`:""}</div>`}
       const full=wdays.every(d=>d<=today.d&&okDay(byD[d]))&&wdays.some(d=>byD[d].lit);
       h+=`<div class="wk" title="${full?"вся неделя с огоньком":""}">${full?flame("orange"):""}</div>`}
