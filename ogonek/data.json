@@ -1,5 +1,5 @@
 {
- "updated": "17.12 13:45",
+ "updated": "17.12 13:55",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -11,7 +11,7 @@
  "mode": "lit",
  "flame": "lit",
  "debts": [],
- "todayLeft": 13,
+ "todayLeft": 10,
  "todayLeftW": 6,
  "todayDone": false,
  "todayFrozen": false,
@@ -25,9 +25,9 @@
   "text": "🔥 6",
   "icon": "🔥",
   "days": 6,
-  "line": "ещё 13 задач и 6 верных",
+  "line": "ещё 10 задач и 6 верных",
   "color": "#ffc93a",
-  "full": "🔥 6\nещё 13 задач и 6 верных",
+  "full": "🔥 6\nещё 10 задач и 6 верных",
   "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_lit.png",
   "num": "6"
  },
@@ -1209,7 +1209,7 @@
   },
   {
    "d": "2026-12-17",
-   "p": 7,
+   "p": 10,
    "w": 7,
    "g": {},
    "gr": {},
