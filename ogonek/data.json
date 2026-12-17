@@ -1,5 +1,5 @@
 {
- "updated": "17.12 14:15",
+ "updated": "17.12 14:25",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -9,14 +9,14 @@
  "streak": 7,
  "best": 7,
  "mode": "lit",
- "flame": "lit",
+ "flame": "orange",
  "debts": [],
  "todayLeft": 0,
  "todayLeftW": 0,
  "todayDone": true,
  "todayFrozen": false,
- "todayLevel": 1,
- "todayW": 16,
+ "todayLevel": 2,
+ "todayW": 20,
  "goalW": 13,
  "creditIn": 0,
  "creditOut": 0,
@@ -25,10 +25,10 @@
   "text": "🔥 7",
   "icon": "🔥",
   "days": 7,
-  "line": "норма есть ✅",
-  "color": "#ffc93a",
-  "full": "🔥 7\nнорма есть ✅",
-  "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_lit.png",
+  "line": "сильный день!",
+  "color": "#ff8a2a",
+  "full": "🔥 7\nсильный день!",
+  "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_orange.png",
   "num": "7"
  },
  "todayRest": false,
@@ -1209,13 +1209,13 @@
   },
   {
    "d": "2026-12-17",
-   "p": 21,
-   "w": 16,
+   "p": 26,
+   "w": 20,
    "g": {},
    "gr": {},
    "known": true,
    "s": "done",
-   "lv": 1
+   "lv": 2
   }
  ]
 }
