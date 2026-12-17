@@ -509,7 +509,7 @@ function drawRecords(){const R=S.records,mN=["января","февраля","м
   const ng=S.themes.find(t=>t.next&&t.next.medal=="gold"&&!t.next.n)||S.themes.filter(t=>t.next).sort((a,b)=>(a.next.n+a.next.accLeft*3)-(b.next.n+b.next.accLeft*3))[0];
   const G=[[`🧩 Всего задач`,tn,gn,`${tn} из ${gn}`],[`⏱ Часов за задачами`,th,gh,`${th.toFixed(1).replace(".",",")} из ${gh}`]];
   $("goals").innerHTML=G.map(([l,v,g,t])=>`<div class="goal"><div class="cap"><span>${l}</span><b>${t}</b></div><div class="bt"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join("")+
-    (ng?`<div class="goal"><div class="cap"><span>Ближайшая медаль</span><b>${MD[ng.next.medal]} ${ng.name}</b></div><div class="mlg" style="margin-top:2px">${
+    (ng?`<div class="goal"><div class="cap" style="display:block"><span>Ближайшая медаль</span><br><b>${MD[ng.next.medal]} ${ng.name}</b></div><div class="mlg" style="margin-top:2px">${
       [ng.next.n?`ещё ${ng.next.n} ${pl(ng.next.n,"задача","задачи","задач")}`:"",ng.next.accLeft?`точность ${ng.next.acc}% (сейчас ${ng.acc}%)`:""].filter(Boolean).join(" и ")||"почти есть!"}</div></div>`:"")+
     `<div class="mlg">Всего с ${dd(S.total.since)}: ${tn} ${pl(tn,"задача","задачи","задач")}, верно ${S.total.acc}%.</div>`;
   const got=S.mates.filter(m=>m.at).length;
