@@ -1,5 +1,5 @@
 {
- "updated": "20.12 21:05",
+ "updated": "20.12 21:15",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -1292,25 +1292,25 @@
    "p": 20,
    "w": 13,
    "g": {
-    "bullet": 1,
-    "rapid": 1,
-    "blitz": 7
+    "rapid": 2,
+    "blitz": 8,
+    "bullet": 1
    },
    "gr": {
-    "bullet": [
-     0,
-     0,
-     1
-    ],
     "rapid": [
-     1,
+     2,
      0,
      0
     ],
     "blitz": [
      1,
      0,
-     6
+     7
+    ],
+    "bullet": [
+     0,
+     0,
+     1
     ]
    },
    "known": true,
