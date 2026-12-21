@@ -1,22 +1,22 @@
 {
- "updated": "21.12 19:15",
+ "updated": "21.12 19:25",
  "goal": 20,
  "lvW": {
   "2": 20,
   "3": 30
  },
  "start": "2026-12-05",
- "streak": 9,
- "best": 9,
+ "streak": 10,
+ "best": 10,
  "mode": "lit",
  "flame": "lit",
  "debts": [],
- "todayLeft": 7,
- "todayLeftW": 5,
- "todayDone": false,
+ "todayLeft": 0,
+ "todayLeftW": 0,
+ "todayDone": true,
  "todayFrozen": false,
- "todayLevel": 0,
- "todayW": 8,
+ "todayLevel": 1,
+ "todayW": 13,
  "goalW": 13,
  "creditIn": 0,
  "creditOut": 0,
@@ -29,14 +29,14 @@
  "iceUsed": [],
  "iceToday": false,
  "widget": {
-  "text": "🔥 9",
+  "text": "🔥 10",
   "icon": "🔥",
-  "days": 9,
-  "line": "ещё 7 задач и 5 верных",
+  "days": 10,
+  "line": "норма есть ✅",
   "color": "#ffc93a",
-  "full": "🔥 9\nещё 7 задач и 5 верных",
+  "full": "🔥 10\nнорма есть ✅",
   "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_lit.png",
-  "num": "9",
+  "num": "10",
   "ice": "🧊"
  },
  "todayRest": false,
@@ -1319,8 +1319,8 @@
   },
   {
    "d": "2026-12-21",
-   "p": 13,
-   "w": 8,
+   "p": 20,
+   "w": 13,
    "g": {
     "blitz": 6,
     "bullet": 1
@@ -1338,8 +1338,8 @@
     ]
    },
    "known": true,
-   "s": "today",
-   "lv": 0
+   "s": "done",
+   "lv": 1
   }
  ]
 }
