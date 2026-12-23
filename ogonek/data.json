@@ -1,5 +1,5 @@
 {
- "updated": "23.12 20:05",
+ "updated": "23.12 20:15",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -11,7 +11,7 @@
  "mode": "lit",
  "flame": "lit",
  "debts": [],
- "todayLeft": 2,
+ "todayLeft": 1,
  "todayLeftW": 0,
  "todayDone": false,
  "todayFrozen": false,
@@ -32,9 +32,9 @@
   "text": "🔥 11",
   "icon": "🔥",
   "days": 11,
-  "line": "ещё 2 задачи",
+  "line": "ещё 1 задача",
   "color": "#ffc93a",
-  "full": "🔥 11\nещё 2 задачи",
+  "full": "🔥 11\nещё 1 задача",
   "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_lit.png",
   "num": "11",
   "ice": "🧊"
@@ -1361,7 +1361,7 @@
   },
   {
    "d": "2026-12-23",
-   "p": 18,
+   "p": 19,
    "w": 13,
    "g": {
     "bullet": 1
