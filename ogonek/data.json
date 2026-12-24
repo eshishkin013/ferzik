@@ -1,5 +1,5 @@
 {
- "updated": "24.12 23:55",
+ "updated": "25.12 00:05",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -8,15 +8,22 @@
  "start": "2026-12-05",
  "streak": 12,
  "best": 12,
- "mode": "lit",
- "flame": "lit",
- "debts": [],
- "todayLeft": 19,
- "todayLeftW": 12,
+ "mode": "pause",
+ "flame": "pause",
+ "debts": [
+  {
+   "d": "2026-12-24",
+   "n": 19,
+   "w": 12,
+   "until": "2026-12-26"
+  }
+ ],
+ "todayLeft": 20,
+ "todayLeftW": 13,
  "todayDone": false,
  "todayFrozen": false,
  "todayLevel": 0,
- "todayW": 1,
+ "todayW": 0,
  "goalW": 13,
  "creditIn": 0,
  "creditOut": 0,
@@ -29,13 +36,13 @@
  "iceUsed": [],
  "iceToday": false,
  "widget": {
-  "text": "🔥 12",
-  "icon": "🔥",
+  "text": "⏸ 12",
+  "icon": "⏸",
   "days": 12,
-  "line": "ещё 19 задач и 12 верных",
-  "color": "#ffc93a",
-  "full": "🔥 12\nещё 19 задач и 12 верных",
-  "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_lit.png",
+  "line": "ещё 39 задач и 25 верных",
+  "color": "#78b4ff",
+  "full": "⏸ 12\nещё 39 задач и 25 верных",
+  "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_pause.png",
   "num": "12",
   "ice": "🧊"
  },
@@ -1391,6 +1398,16 @@
      23
     ]
    },
+   "known": true,
+   "s": "debt",
+   "lv": 0
+  },
+  {
+   "d": "2026-12-25",
+   "p": 0,
+   "w": 0,
+   "g": {},
+   "gr": {},
    "known": true,
    "s": "today",
    "lv": 0
