@@ -1,5 +1,5 @@
 {
- "updated": "25.12 10:25",
+ "updated": "25.12 10:35",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -15,13 +15,13 @@
    "d": "2026-12-24",
    "n": 19,
    "w": 12,
-   "until": "2026-12-26"
+   "until": "2026-12-27"
   }
  ],
- "todayLeft": 20,
- "todayLeftW": 13,
+ "todayLeft": 0,
+ "todayLeftW": 0,
  "todayDone": false,
- "todayFrozen": false,
+ "todayFrozen": true,
  "todayLevel": 0,
  "todayW": 0,
  "goalW": 13,
@@ -36,17 +36,17 @@
  "iceUsed": [],
  "iceToday": false,
  "widget": {
-  "text": "⏸ 12",
-  "icon": "⏸",
+  "text": "❄️ 12",
+  "icon": "❄️",
   "days": 12,
-  "line": "ещё 39 задач и 25 верных",
+  "line": "заморозка ❄️\nотдыхай!",
   "color": "#78b4ff",
-  "full": "⏸ 12\nещё 39 задач и 25 верных",
-  "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_pause.png",
+  "full": "❄️ 12\nзаморозка ❄️\nотдыхай!",
+  "img": "https://eshishkin013.github.io/ferzik/ogonek/freeze.png",
   "num": "12",
   "ice": "🧊"
  },
- "todayRest": false,
+ "todayRest": true,
  "days": [
   {
    "d": "2026-09-01",
@@ -1406,10 +1406,18 @@
    "d": "2026-12-25",
    "p": 0,
    "w": 0,
-   "g": {},
-   "gr": {},
+   "g": {
+    "bullet": 3
+   },
+   "gr": {
+    "bullet": [
+     2,
+     1,
+     0
+    ]
+   },
    "known": true,
-   "s": "today",
+   "s": "rest",
    "lv": 0
   }
  ]
