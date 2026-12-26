@@ -132,14 +132,33 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 .sq.w{background:#81b64c}.sq.d{background:#8b8987}.sq.l{background:#e02828}
 .nog{color:var(--muted)}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+/* НОВЫЙ ГОД: включается классом ny (26.12–10.01), сам выключается по дате. Спокойный: ничего не мигает */
+.nyonly{display:none}
+.ny .nyonly{display:block}
+body.ny{background:radial-gradient(ellipse at 50% 0%,rgba(226,178,80,.10),transparent 50%),linear-gradient(#14261f,#172b24 60%,#14261f)}
+#gar{position:absolute;left:0;right:0;top:0;height:64px;overflow:hidden;pointer-events:none}
+#gar svg{position:absolute;left:50%;top:0;transform:translateX(-50%);width:1560px;height:64px}
+body.ny .wrap{padding-top:58px;position:relative;z-index:1}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#eaf4ff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(24px,calc(100vh + 24px))}}
+@media(prefers-reduced-motion:reduce){#snow i{display:none}}
+#nyt{margin:14px auto 0;font-size:16px;color:#e9dcc0}
+#nyt b{color:var(--gold)}
+.ny .card{position:relative;background:#22372f;border-color:rgba(255,255,255,.1)}
+.ny .card::before{content:"";position:absolute;left:14px;right:14px;top:-5px;height:13px;border-radius:7px;opacity:.72;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='13'%3E%3Cpath d='M0 3Q24 0 48 3T96 3V7Q90 13 82 8Q74 5 66 9Q57 14 48 8Q40 5 33 8Q25 12 17 8Q8 5 0 7Z' fill='%23dfeaf0'/%3E%3C/svg%3E") repeat-x}
+.ny .flame.lit svg,.ny .flame.orange svg,.ny .flame.red svg{animation-duration:4s}
 </style>
 </head>
 <body>
+<div id="snow" class="nyonly"></div><div id="gar" class="nyonly"></div>
 <div class="wrap">
   <div class="hero">
     <div class="flame off" id="flame"></div>
     <div class="num" id="num">–</div>
     <div class="lbl" id="lbl">дней подряд</div>
+    <div class="nyonly" id="nyt"></div>
     <div class="status" id="status">Загружаю…</div>
     <div id="ice"></div>
   </div>
@@ -177,15 +196,33 @@ function dd(s){const d=new Date(s+"T12:00:00Z");return d}
 const PAL={lit:["#ffb21f","#ffd84a","#fff07a","#fff07a","#fffbe0"],orange:["#ff5a1f","#ff8a2a","#ffcf4a","#ffcf4a","#fff3c4"],
   red:["#b3120f","#ff2d1a","#ff7a2a","#ff8a2a","#ffe08a"],pause:["#286edc","#5aa0ff","#bee1ff","#bee1ff","#f0f8ff"],
   off:["#4d5651","#6e7873","#969e9a","#969e9a","#c8cdca"]};
+// новогодние огоньки в колпачке: дни с NY0 по NY1 включительно; раньше заработанные — с короной
+const NY0="2026-12-26", NY1="2027-01-10", nyDay=d=>d>=NY0&&d<=NY1;
+const MSK=new Date(Date.now()+108e5).toISOString().slice(0,10);
+const NY=nyDay(MSK);
+if(NY){document.body.classList.add("ny");
+  const left=Math.round((Date.UTC(2027,0,1)-Date.parse(MSK+"T00:00:00Z"))/864e5);
+  document.getElementById("nyt").innerHTML=left>0?`🎄 До Нового года <b>${left} ${pl(left,"день","дня","дней")}</b>`:"🎄 <b>С Новым 2027 годом!</b>";
+  const C=["#d9574a","#e2b250","#5fa873","#6c9fce"];let g="",b="";
+  for(let i=0;i<12;i++){const x=i*130;g+=`M${x} 8Q${x+65} 58 ${x+130} 8`;
+    [.2,.5,.8].forEach((t,j)=>{const bx=x+130*t,by=8+100*t*(1-t),c=C[(i*3+j)%4];
+      b+=`<circle cx="${bx}" cy="${by+10}" r="11" fill="${c}" opacity=".16"/><rect x="${bx-2.5}" y="${by-1}" width="5" height="5" rx="1" fill="#8b7a4a"/><ellipse cx="${bx}" cy="${by+10}" rx="5" ry="7" fill="${c}"/>`})}
+  document.getElementById("gar").innerHTML=`<svg viewBox="0 0 1560 64"><path d="${g}" fill="none" stroke="#3f6a50" stroke-width="2.5"/>${b}</svg>`;
+  let sn="";for(let i=0;i<14;i++){const z=3+i%3,t=26+(i*7)%18;
+    sn+=`<i style="left:${(i*37+5)%100}%;width:${z}px;height:${z}px;opacity:${.22+.06*(i%3)};animation-duration:${t}s;animation-delay:-${(i*11)%t}s"></i>`}
+  document.getElementById("snow").innerHTML=sn}
+const HAT=`<g stroke-linejoin="round"><path d="M27 25C29 2 38-20 55-27C68-31 83-22 87-6C80-11 75-11 71-8C74 3 76 14 76 25Z" fill="#d2342c" stroke="#8f1d18" stroke-width="1.4"/>
+<path d="M58-19C66-19 70-14 71-8C74 3 76 14 76 25L66 25C67 8 65-8 58-19Z" fill="#a8231d" opacity=".55"/>
+<rect x="21" y="19" width="61" height="14" rx="7" fill="#f7f4ee" stroke="#cfd6d8" stroke-width="1"/><circle cx="88" cy="-1" r="8" fill="#f7f4ee" stroke="#cfd6d8" stroke-width="1"/></g>`;
 let FID=0;
-function flame(k){const c=PAL[k]||PAL.off,i="f"+(FID++);
-  const crown=k=="red"?`<linearGradient id="${i}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#e2a020"/></linearGradient>`:"";
+function flame(k,hat){const c=PAL[k]||PAL.off,i="f"+(FID++);
+  const crown=k=="red"&&!hat?`<linearGradient id="${i}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#e2a020"/></linearGradient>`:"";
   return `<svg viewBox="0 -36 100 154"><defs>
 <linearGradient id="${i}a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>
 <linearGradient id="${i}b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[3]}"/><stop offset="1" stop-color="${c[4]}"/></linearGradient>${crown}</defs>
 <path fill="url(#${i}a)" d="M50 4C56 26 80 38 80 72c0 24-14 44-30 44S20 96 20 72c0-16 8-24 14-32 2 10 6 16 12 18C42 38 44 20 50 4z"/>
 <path fill="url(#${i}b)" d="M50 58c4 10 16 16 16 32 0 12-7 20-16 20s-16-8-16-20c0-8 4-12 7-16 1 5 3 8 6 9-1-9 0-16 3-25z"/>`+
- (k=="red"?`<path fill="url(#${i}c)" stroke="#9a6a10" stroke-width="1.6" stroke-linejoin="round" d="M18 4 L21 -26 L35 -10 L50 -34 L65 -10 L79 -26 L82 4 Z"/>
+ (hat?HAT:k=="red"?`<path fill="url(#${i}c)" stroke="#9a6a10" stroke-width="1.6" stroke-linejoin="round" d="M18 4 L21 -26 L35 -10 L50 -34 L65 -10 L79 -26 L82 4 Z"/>
 <rect x="18" y="0" width="64" height="7" rx="2" fill="#c98a18"/><circle cx="21" cy="-27" r="4" fill="#fff6c8"/><circle cx="50" cy="-35" r="4.4" fill="#fff6c8"/><circle cx="79" cy="-27" r="4" fill="#fff6c8"/><circle cx="50" cy="-6" r="3.6" fill="#ff3b2a"/>`:"")+`</svg>`}
 const vw=k=>k+" "+pl(k,"верная","верных","верных");
 function needTxt(n,w){if(w&&w>=n)return vw(w);return n+" "+pl(n,"задача","задачи","задач")+(w?" и "+vw(w):"")}
@@ -194,7 +231,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const G=D.goal, GW=D.goalW||0, LV=D.lvW||{2:20,3:30};
   const fk=D.flame||D.mode;
   const days=D.days.map(x=>({...x,lit:x.s=="done"||x.s=="repaid",pz:x.s=="debt",fz:x.s=="frozen",rz:x.s=="rest",iz:x.s=="ice"})), today=days[days.length-1];
-  const fl=document.getElementById("flame");fl.className="flame "+fk;fl.innerHTML=flame(fk);
+  const fl=document.getElementById("flame");fl.className="flame "+fk;fl.innerHTML=flame(fk,NY);
   document.getElementById("num").textContent=D.streak;
   document.getElementById("lbl").textContent=pl(D.streak,"день","дня","дней")+(D.mode=="pause"?" · пауза":" подряд");
   const dn=D.debts.reduce((a,x)=>a+x.n,0), dw=D.debts.reduce((a,x)=>a+(x.w||0),0);
@@ -259,7 +296,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const kindOf=x=>x.lit?({2:"orange",3:"red"}[x.lv]||"lit"):x.pz?"pause":"off";
   const byD=Object.fromEntries(days.map(x=>[x.d,x]));
   const iso=t=>new Date(t).toISOString().slice(0,10), DAY=864e5, T0=dd(today.d).getTime();
-  const icon=x=>x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":flame(kindOf(x));
+  const icon=x=>x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":flame(kindOf(x),x.lit&&nyDay(x.d));
   // неделя — с понедельника по воскресенье текущей недели
   const mon=T0-((dd(today.d).getUTCDay()+6)%7)*DAY;
   document.getElementById("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{
@@ -272,12 +309,13 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
     ["lit",`Жёлтый — норма`,`20 задач и 13 верных. Огонёк горит, серия растёт.`],
     ["orange",`Оранжевый — сильный день`,`20 верных задач за день.`],
     ["red",`Красный с короной — максимум`,`30 верных задач за день. Самый сильный огонёк!`],
+    ...(NY?[["ny",`В колпачке — новогодний`,`Особенный огонёк: его можно заработать только до 10 января. Цвета те же, красный в колпачке — это корона, за неё тоже дают 🧊.`]]:[]),
     ["pause",`Синий — пауза`,`Вчера норма не набралась — это долг. У тебя 2 дня, чтобы его решить: решил — огонёк снова горит, не решил — гаснет.`],
     ["🏆",`Кубок — турнир`,`В день турнира задачи можно не решать: огонёк не гаснет. А выполнишь норму — вместо кубка загорится огонёк, и серия вырастет.`],
     ["❄️",`Снежинка — выходной`,`Выходной, который дают только мама или папа: поход, поездка, болезнь. Задачи можно не решать — огонёк не гаснет. А выполнишь норму — вместо снежинки загорится огонёк, и серия вырастет.`],
     ["🧊",`Заморозка — за корону`,`Каждая корона 👑 (30 верных за день) даёт заморозку, копить можно <b style="display:inline;font-size:15px;color:#cfe8ff">две</b>. Если долг не закрыт за 2 дня, вместо огонька сгорает заморозка — серия живёт дальше. В календаре такой день — 🧊.`]];
   document.getElementById("legend").innerHTML=L.map(([k,t,s])=>
-    `<div class="it"><div class="ic">${PAL[k]?flame(k):k}</div><div class="tx"><b>${t}</b>${s}</div></div>`).join("")+
+    `<div class="it"><div class="ic">${k=="ny"?flame("red",true):PAL[k]?flame(k):k}</div><div class="tx"><b>${t}</b>${s}</div></div>`).join("")+
     `<div class="note">Важно: нужны <b>оба</b> условия. 12 верных из 12 — молодец, но норма — <b>20 задач</b>. А 20 задач и 10 верных — значит, реши ещё несколько, пока не будет <b>13 верных</b>.<br>Каждый день считается с нуля: лишние задачи на завтра не переносятся.</div>`;
 
   const ri=RANKS.findIndex(r=>D.best<r[0]);
@@ -306,7 +344,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
         const inM=d.slice(0,7)==iso(m0).slice(0,7), x=byD[d];
         if(!inM){h+=`<div class="unk"></div>`;continue}
         const c=d>today.d?"fut":!x||!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.rz||x.iz?"rz":x.pz?"pz":x.p>0?"some":"";
-        const ic=!x||d>today.d?"":x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":x.lit?flame(kindOf(x)):x.pz?flame("pause"):x.p>0?flame("off"):"";
+        const ic=!x||d>today.d?"":x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":x.lit?flame(kindOf(x),nyDay(x.d)):x.pz?flame("pause"):x.p>0?flame("off"):"";
         h+=`<div class="${c} ${d==today.d?"now":""}" title="${x?d+": "+x.p+", верно "+x.w:d}"><span class="dn">${+d.slice(8)}</span>${ic?`<span class="ci">${ic}</span>`:""}</div>`}
       const full=wdays.every(d=>d<=today.d&&okDay(byD[d]))&&wdays.some(d=>byD[d].lit);
       h+=`<div class="wk" title="${full?"вся неделя с огоньком":""}">${full?flame("orange"):""}</div>`}
