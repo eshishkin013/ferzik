@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -171,11 +171,134 @@ body.ny .wrap{padding-top:58px}
 .ny .rank.next{border-color:#c98a4a}
 .ny .rank.got{background:linear-gradient(160deg,#ffe9a8,#ffd7a0);border-color:#e6a52e;box-shadow:none;animation:none}
 .ny .rank.got .p{color:#9a4d00;filter:none}.ny .rank.got .k{color:#5a3300}.ny .rank.got .s{color:#7d5317}
+.tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0;margin:-18px 0 4px;background:linear-gradient(var(--deep) 80%,transparent)}
+.tabs button{padding:10px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--cream);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.tabs button.on{background:linear-gradient(160deg,rgba(255,207,74,.3),rgba(255,138,42,.16));border-color:#ffcf4a;color:#fff3c4}
+.seg{display:flex;gap:4px;background:rgba(255,255,255,.05);border-radius:12px;padding:3px;margin-bottom:12px}
+.seg button{flex:1;padding:7px 2px;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.seg button.on{background:rgba(226,178,80,.25);color:var(--cream)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px}
+.tile b{display:block;font-size:24px;line-height:1.15;color:var(--cream)}
+.tile span{font-size:13px;color:var(--muted)}
+.tile.wide{grid-column:1/-1}
+.chart{margin-top:12px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:128px}
+.chart div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.chart i{display:block;width:72%;max-width:46px;border-radius:4px 4px 0 0;background:#ff9a3a}
+.chart i.z{background:rgba(255,255,255,.14);border-radius:1px}
+.chart em{font-style:normal;font-size:13px;font-weight:700;line-height:18px}
+.chart span{font-size:12px;line-height:18px;height:18px;color:var(--muted);white-space:nowrap}
+.gline{margin-top:10px;font-size:14px;color:var(--muted)}
+.gline b{color:var(--cream)}
+.bandrow{display:grid;grid-template-columns:92px 1fr 70px;gap:10px;align-items:center;margin:9px 0;font-size:15px}
+.bandrow .bt{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.bandrow .bt i{display:block;height:100%;border-radius:7px}
+.bandrow .v{text-align:right;font-weight:800}
+.bandrow .v small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.msum{display:flex;justify-content:space-around;text-align:center;margin-bottom:12px}
+.msum div{font-size:13px;color:var(--muted)}
+.msum b{display:block;font-size:26px;line-height:1.2;color:var(--cream)}
+.th{border-top:1px solid rgba(255,255,255,.08);padding:9px 0;cursor:pointer}
+.th:first-child{border-top:0}
+.th .r1{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center}
+.th .md{font-size:24px;text-align:center;line-height:1}
+.th .md.none{font-size:18px;color:var(--ash)}
+.th .nm{font-weight:800;font-size:16px;line-height:1.2}
+.th .pc{font-weight:800;font-size:16px;text-align:right}
+.th .pc small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.th .bt{position:relative;height:8px;border-radius:4px;background:rgba(255,255,255,.08);margin:6px 0 0 38px}
+.th .bt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}
+.th .bt u{position:absolute;top:-3px;width:2px;height:14px;background:rgba(255,255,255,.6);border-radius:1px}
+.th .hint{display:none;margin:8px 0 2px 38px;font-size:14px;color:var(--muted);line-height:1.4}
+.th .hint b{color:var(--gold)}
+.th.open .hint{display:block}
+.th.lk{opacity:.55;cursor:default}
+.mlg{font-size:13px;color:var(--muted);margin-top:12px;line-height:1.5}
+.recs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rec{position:relative;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:11px 12px}
+.rec .e{font-size:22px;line-height:1}
+.rec b{display:block;font-size:26px;line-height:1.2;margin-top:4px;color:#ffe08a}
+.rec .l{font-size:13px;color:var(--cream);font-weight:700;line-height:1.25}
+.rec .d{font-size:12px;color:var(--muted);margin-top:2px}
+.rec.new{border-color:#ffcf4a;box-shadow:0 0 14px rgba(255,180,60,.35)}
+.rec.new:after{content:"НОВЫЙ!";position:absolute;right:8px;top:8px;font-size:10px;font-weight:900;letter-spacing:.05em;color:#16251d;background:#ffcf4a;border-radius:6px;padding:2px 5px}
+.goal{margin-top:10px}
+.goal .cap{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:5px}
+.goal .cap b{color:var(--cream)}
+.goal .bt{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
+.goal .bt i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff8a2a)}
+.tabs{grid-template-columns:repeat(4,1fr)}
+.tabs button{font-size:13px;line-height:1.25;padding:7px 2px}
+.tabs button i{display:block;font-style:normal;font-size:20px}
+.md img{width:30px;display:block;margin:0 auto}
+.ci1{width:1.35em;vertical-align:-.32em}
+.msum img{width:44px;display:block;margin:0 auto 2px}
+.asum{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;font-size:15px;color:var(--muted)}
+.asum b{font-size:26px;color:var(--cream)}
+.abar{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.abar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffd84a,#ff8a2a)}
+.ac{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ac:first-child{border-top:0;padding-top:0}
+.ac .im{width:84px;height:84px;border-radius:14px;overflow:hidden;border:3px solid var(--lv)}
+.ac .im img{width:100%;height:100%;display:block}
+.ac .an{font-weight:800;font-size:18px;line-height:1.2}
+.ac .ad{font-size:15px;color:var(--muted);line-height:1.35;margin-top:2px}
+.ac .at{font-size:13px;font-weight:700;margin-top:4px;color:#8fdc5c}
+.ac .lvn{font-size:12px;font-weight:800;color:var(--lv)}
+.ac.no .im{border-color:var(--ash)}
+.ac.no .im img{filter:grayscale(1);opacity:.5}
+.ac .pr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:6px;font-size:13px;font-weight:700}
+.ac .pr .abar{height:8px}
+.ac .tx1{font-size:13px;margin-top:4px;color:var(--gold);font-weight:700}
+.l1{--lv:#5dbb63}.l2{--lv:#4a90e2}.l3{--lv:#a06be0}.l4{--lv:#f0a81c}.l0{--lv:#e5483d}
+.alg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13px;color:var(--muted)}
+.alg i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--lv);margin-right:5px}
+.nyb{border:2px solid #e5483d}
+.nyb .till{margin:-6px 0 12px;font-size:15px}
+.vil2{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:150px;margin-top:-6px;margin-bottom:-22px;z-index:-1}
+.vil2 svg{display:block;width:100%;height:100%}
+/* зимнее оформление новых вкладок */
+body.ny{background:linear-gradient(#a3c9e6,#cfe2f0 170px,#e6eff6 330px)}
+.ny .vil2{display:block}
+.ny .tabs{z-index:6;background:none;margin-top:-6px}
+.ny .tabs button{background:#f9fbfd;border-color:#c3d6e4;color:#24394b;box-shadow:0 2px 6px rgba(70,110,145,.16)}
+.ny .tabs button.on{background:linear-gradient(160deg,#d9574a,#b8322a);border-color:#a02820;color:#fff}
+.ny .seg,.ny .tile,.ny .rec{background:#eef4f9;border-color:#d5e1ea}
+.ny .seg button.on{background:#fff;color:#b8322a;box-shadow:0 1px 4px rgba(70,110,145,.25)}
+.ny .bandrow .bt,.ny .th .bt,.ny .goal .bt,.ny .abar{background:#dde7ef}
+.ny .th .bt u{background:#24394b}
+.ny .th,.ny .ac{border-top-color:#dfe8ef}
+.ny .rec b{color:#b45a00}
+.ny .rec.new{border-color:#e6a52e;background:#fff6dc;box-shadow:none}
+.ny .ac .at{color:#2f7d24}
+.ny .ac.no .im{border-color:#b9c7d2}
+.ny .card.nyb{border-color:#d9574a}
+.ny .hero::before{top:-150px}
+.db{border-top:1px solid rgba(128,150,165,.25);padding:10px 0}
+.db:first-child{border-top:0}
+.db .r1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.db .nm{font-weight:800;font-size:16px;line-height:1.25}
+.db.sub .nm{font-weight:600;font-size:15px}
+.db .pc{font-weight:800;font-size:17px;white-space:nowrap}
+.db .pc small{font-weight:600;font-size:12px;color:var(--muted);margin-right:8px}
+.db .wb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:6px;gap:1px}
+.db .wb i{display:block}.db .wb .w{background:#81b64c}.db .wb .d{background:#9b9997}.db .wb .l{background:#e0483d}
+.db .sb{display:none;padding-left:14px}.db.open>.sb{display:block}
+.db.has{cursor:pointer}.db.has>.r1 .nm::after{content:"\00a0▾";color:var(--muted);font-size:13px}.db.open>.r1 .nm::after{content:"\00a0▴"}
+.lock{display:flex;gap:8px;margin-top:10px}
+.lock input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid rgba(128,150,165,.5);background:rgba(255,255,255,.08);color:inherit}
+.lock button{font:inherit;font-weight:800;padding:10px 16px;border-radius:12px;border:0;background:#e2b250;color:#16251d;cursor:pointer}
+.ny .lock input{background:#fff}.ny .lock button{background:#b8322a;color:#fff}
+.dberr{color:#e5483d;font-size:14px;margin-top:8px}
+.ny .chart i.z{background:#d3e0ea}
 </style>
 </head>
 <body>
 <div id="snow" class="nyonly"></div><div id="gar" class="nyonly"></div>
 <div class="wrap">
+  <div class="tabs" id="tabs"><button data-t="og" class="on"><i>🔥</i>Огонёк</button><button data-t="ac"><i>🏆</i>Ачивки</button><button data-t="st"><i>📊</i>Статистика</button><button data-t="rc"><i>🚀</i>Рекорды</button></div>
+  <div id="t-og">
   <div class="hero">
     <div class="flame off" id="flame"></div>
     <div class="num" id="num">–</div>
@@ -208,6 +331,43 @@ body.ny .wrap{padding-top:58px}
 
   <div class="card legend"><h2>Как горит огонёк</h2><div id="legend"></div></div>
 
+  </div>
+  <div id="t-ac" hidden><div class="nyonly vil2" aria-hidden="true"></div>
+    <div class="card"><h2>Мои ачивки</h2><div class="asum" id="asum">Загружаю…</div><div class="abar"><i id="abar" style="width:0"></i></div>
+      <div class="alg"><span class="l1"><i></i>лёгкая</span><span class="l2"><i></i>средняя</span><span class="l3"><i></i>трудная</span><span class="l4"><i></i>легендарная</span></div></div>
+    <div class="card nyb" id="anyc" hidden><h2>🎄 Новогодние</h2><div class="till" id="anyt"></div><div id="any"></div></div>
+    <div class="card"><h2>Выполнено</h2><div id="adone"></div></div>
+    <div class="card"><h2>Ещё не выполнено</h2><div id="atodo"></div></div>
+  </div>
+  <div id="t-st" hidden><div class="nyonly vil2" aria-hidden="true"></div>
+    <div class="card"><h2>Итоги</h2>
+      <div class="seg" id="pseg"><button data-k="week">Неделя</button><button data-k="month" class="on">Месяц</button><button data-k="half">Полугодие</button><button data-k="year">Год</button></div>
+      <div class="mnav"><button id="pprev" aria-label="Назад">‹</button><b id="pname"></b><button id="pnext" aria-label="Вперёд">›</button></div>
+      <div class="tiles" id="ptiles"></div>
+      <div class="chart" id="pchart"></div>
+      <div class="gline" id="pgames"></div>
+    </div>
+    <div class="card"><h2>Время за задачами</h2><div class="tiles" id="ttiles"></div></div>
+    <div class="card"><h2>Мои дебюты</h2><div id="dbl"></div>
+      <div id="dbo" hidden><div class="seg" id="dbc"><button data-k="w" class="on">♔ Белыми</button><button data-k="b">♚ Чёрными</button></div>
+      <div class="seg" id="dbm"><button data-k="all" class="on">Все партии</button><button data-k="slow">Без пули</button></div>
+      <div id="dbt"></div><div class="mlg" id="dbn"></div></div></div>
+    <div class="card"><h2>Мои темы</h2>
+      <div class="msum" id="msum"></div>
+      <div class="seg" id="tseg"><button data-f="all" class="on">Все</button><button data-f="med">Медали</button><button data-f="up">Прокачать</button><button data-f="lk">🔒</button></div>
+      <div id="tlist"></div>
+      <div class="mlg" id="mlg"></div>
+    </div>
+    <div class="card"><h2>Насколько сложные задачи</h2>
+      <div class="seg" id="dseg"><button data-k="all" class="on">Всё время</button><button data-k="d30">30 дней</button></div>
+      <div id="dlist"></div>
+      <div class="mlg">Рейтинг задачи на Lichess: чем больше, тем сложнее. Процент — сколько решено верно.</div>
+    </div>
+  </div>
+  <div id="t-rc" hidden><div class="nyonly vil2" aria-hidden="true"></div>
+    <div class="card"><h2>Мои рекорды</h2><div class="recs" id="recs"></div></div>
+    <div class="card"><h2>Следующие цели</h2><div id="goals"></div></div>
+  </div>
   <div class="foot" id="foot"></div>
 </div>
 <script>
@@ -250,10 +410,17 @@ if(NY){document.body.classList.add("ny");document.querySelector("meta[name=theme
 <circle cx="-5" cy="-85" r="2" fill="#2b3a45"/><circle cx="6" cy="-85" r="2" fill="#2b3a45"/><path d="M0-81L17-77L0-76Z" fill="#ee8a34"/><path d="M-6-75Q0-70 5-73" fill="none" stroke="#2b3a45" stroke-width="1.6"/>
 <circle cy="-50" r="2.2" fill="#2b3a45"/><circle cy="-41" r="2.2" fill="#2b3a45"/><path d="M-13-93L-9-111H10L14-93Z" fill="#4a78a8"/><path d="M-16-93H17" stroke="#3b628b" stroke-width="5"/></g>`;
   const fence=(x,y,n)=>{let f=`<path d="M${x} ${y-9}h${n*12}M${x} ${y-19}h${n*12}" stroke="#a9794f" stroke-width="3"/>`;for(let i=0;i<=n;i++)f+=`<path d="M${x+i*12} ${y}v-25" stroke="#b98a5e" stroke-width="5"/><path d="M${x+i*12-2} ${y-26}h4" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;return f};
+  // наряженная ёлка на площади между домом и снеговиком
+  const xmas=(x,y,k)=>{let o=`<g transform="translate(${x} ${y}) scale(${k})" stroke-linejoin="round"><ellipse cx="0" cy="1" rx="42" ry="6" fill="#c9dbe8"/><rect x="-6" y="-14" width="12" height="15" fill="#7a5236"/>`;
+    [[-12,40,36],[-38,33,32],[-62,25,30],[-84,17,26]].forEach(([b,w,h],n)=>{o+=`<path d="M0 ${b-h}L${w} ${b}Q0 ${b+9} ${-w} ${b}Z" fill="${n%2?"#2f8a55":"#277a49"}"/><path d="M${-w*.72} ${b-h*.2}Q0 ${b+3} ${w*.62} ${b-h*.32}" fill="none" stroke="#ffd87a" stroke-width="2.6" stroke-linecap="round"/>`});
+    [[-26,-15,0],[-6,-13,1],[15,-14,2],[29,-17,3],[-19,-41,2],[2,-38,3],[20,-42,0],[-13,-65,1],[9,-64,2],[-6,-86,3],[7,-88,0]].forEach(([a,b,c])=>{o+=`<circle cx="${a}" cy="${b}" r="4.3" fill="${["#e0443a","#f2b632","#4a90e2","#f3f7fb"][c]}" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/><circle cx="${a-1.3}" cy="${b-1.4}" r="1.2" fill="#fff" opacity=".85"/>`});
+    o+=`<path d="M0-126L4-115L15.500-114.500L6.500-107.500L9.700-96.500L0-103L-9.700-96.500L-6.500-107.500L-15.500-114.500L-4-115Z" fill="#ffcf3a" stroke="#e09a1a" stroke-width="1.4"/>`;
+    [[-30,"#e0443a","#fff"],[20,"#4a90e2","#ffd84a"]].forEach(([a,c,l])=>{o+=`<rect x="${a}" y="-12" width="15" height="13" rx="1.500" fill="${c}"/><path d="M${a+7.5}-12V1M${a}-6H${a+15}" stroke="${l}" stroke-width="2.4"/><path d="M${a+7.5}-12q-6-7-6-2t6 2q6-7 6-2t-6 2" fill="${l}"/>`});
+    return o+"</g>"};
   document.getElementById("vil").innerHTML=`<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice"><path d="M0 128Q200 70 400 112T800 100T1200 112V260H0Z" fill="#c8dcea"/>
 ${[[60,122,.42],[150,104,.5],[262,96,.42],[395,118,.45],[425,122,.36],[745,112,.42],[775,108,.52],[905,112,.45],[1050,116,.5]].map(a=>fir(...a)).join("")}
 <path d="M0 175Q300 118 600 160T1200 150V260H0Z" fill="#d9e7f1"/>${house(642,164,.52,"#c98f5e","#b57d4e")}${house(180,152,.6,"#b98a6a","#a67857")}${house(960,166,.62,"#c08455","#ab7146")}${fir(720,168,.62)}${fir(330,156,.75)}${fir(880,170,.7)}${fir(1120,162,.8)}
-<path d="M0 218Q250 186 600 212T1200 206V262H0Z" fill="#e6eff6"/>${fir(408,222,1.05)}${house(446,226,1.05,"#c4854f","#ad7140")}${fence(584,228,5)}${man(700,238,.92)}${fir(782,232,1.2)}${fir(80,220,1.2)}${fir(1010,228,1.1)}${house(250,222,.95,"#b87a55","#a26845")}${man(900,234,.8)}</svg>`}
+<path d="M0 218Q250 186 600 212T1200 206V262H0Z" fill="#e6eff6"/>${fir(408,222,1.05)}${house(446,226,1.05,"#c4854f","#ad7140")}${fence(584,228,5)}${man(716,240,.86)}${xmas(626,240,1.12)}${fir(782,232,1.2)}${fir(80,220,1.2)}${fir(1010,228,1.1)}${house(250,222,.95,"#b87a55","#a26845")}${man(900,234,.8)}</svg>`}
 const MOROZ=`<g stroke-linejoin="round" stroke-linecap="round"><path d="M14 46Q8 72 20 90Q32 112 50 117Q68 112 80 90Q92 72 86 46Q70 36 50 36T14 46Z" fill="#fff" stroke="#b4cada" stroke-width="2"/>
 <path d="M22 38Q20 66 50 68Q80 66 78 38Q66 24 50 24T22 38Z" fill="#f8d2b4"/><circle cx="31" cy="56" r="7" fill="#f29a86"/><circle cx="69" cy="56" r="7" fill="#f29a86"/>
 <circle cx="38" cy="47" r="3.6" fill="#2b3a45"/><circle cx="62" cy="47" r="3.6" fill="#2b3a45"/><path d="M31 40Q37 35 43 39M57 39Q63 35 69 40" stroke="#fff" stroke-width="5" fill="none"/>
@@ -406,6 +573,156 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   drawCal();
   document.getElementById("foot").textContent="Обновлено "+D.updated;
 }).catch(()=>{document.getElementById("status").textContent="Не получилось загрузить данные, обнови страницу."});
+</script>
+<script src="art.js"></script>
+<script>
+(()=>{
+const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m==1?a:m>1&&m<5?b:c};
+const uri=s=>"data:image/svg+xml,"+encodeURIComponent(s);
+const MD={},MDB={};for(const k of ["bronze","silver","gold","diamond"]){const u=uri(COIN[k]);MD[k]=`<img class="ci1" src="${u}" alt="">`;MDB[k]=`<img src="${u}" alt="">`}
+const MDN={bronze:"бронза",silver:"серебро",gold:"золото",diamond:"алмаз"};
+const MDG={bronze:"бронзы",silver:"серебра",gold:"золота",diamond:"алмаза"};
+const dur=ms=>{const m=Math.round(ms/60000);if(m<60)return m+" мин";const h=Math.floor(m/60),r=m%60;return h+" ч"+(r?" "+r+" мин":"")};
+const hrs=ms=>(ms/3.6e6).toFixed(ms<36e6?1:0).replace(".",",")+" ч";
+const dm=s=>s?s.slice(8)+"."+s.slice(5,7):"";
+const ny=document.body.classList.contains("ny");
+const col=a=>ny?(a>=70?"#3c8a2c":a>=60?"#b07a00":"#c4392c"):a>=70?"#7ccf4a":a>=60?"#ffd84a":"#ff6a4a";
+const $=id=>document.getElementById(id);
+let S=null;
+// вкладки
+const tabs=[...document.querySelectorAll("#tabs button")];
+function show(t){tabs.forEach(b=>b.classList.toggle("on",b.dataset.t==t));
+  for(const k of ["og","ac","st","rc"])$("t-"+k).hidden=k!=t;
+  if(t!="og"&&!S) load();
+  try{history.replaceState(null,"","#"+t)}catch(e){}
+  window.scrollTo(0,0)}
+tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
+function load(){fetch("stats.json?t="+Date.now()).then(r=>r.json()).then(x=>{S=x;draw()})
+  .catch(()=>{$("ptiles").textContent=$("asum").textContent="Не получилось загрузить данные, обнови страницу."})}
+document.querySelectorAll(".vil2").forEach(x=>x.innerHTML=$("vil").innerHTML);
+
+// ---------- ачивки
+const MR=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const full=s=>(+s.slice(8,10))+" "+MR[+s.slice(5,7)-1]+" "+s.slice(0,4);
+function achRow(a){const L=["новогодняя","лёгкая","средняя","трудная","легендарная"];
+  return `<div class="ac l${a.tier} ${a.at?"":"no"}"><div class="im"><img src="${uri(ART[a.id])}" alt=""></div><div><div class="lvn">${L[a.tier]}</div><div class="an">${a.name}</div><div class="ad">${a.desc}</div>${
+    a.at?`<div class="at">✓ ${full(a.at)}</div>`:(a.need?`<div class="pr"><div class="abar"><i style="width:${a.cur/a.need*100}%"></i></div><span>${a.best?"лучшее ":""}${a.cur} из ${a.need}</span></div>`:"")+(a.txt?`<div class="tx1">${a.txt}</div>`:"")}</div></div>`}
+function drawAch(){const A=S.ach||[],M=A.filter(a=>a.tier),N=A.filter(a=>!a.tier),got=A.filter(a=>a.at).length;
+  $("asum").innerHTML=`<span>Выполнено</span><b>${got} из ${A.length}</b>`;$("abar").style.width=(A.length?got/A.length*100:0)+"%";
+  $("adone").innerHTML=M.filter(a=>a.at).sort((a,b)=>b.at.localeCompare(a.at)||b.tier-a.tier).map(achRow).join("")||'<div class="nog">Пока пусто. Первая уже близко!</div>';
+  $("atodo").innerHTML=M.filter(a=>!a.at).map((a,i)=>[a,i]).sort((x,y)=>x[0].tier-y[0].tier||(y[0].need?y[0].cur/y[0].need:0)-(x[0].need?x[0].cur/x[0].need:0)||x[1]-y[1]).map(x=>achRow(x[0])).join("")||'<div class="nog">Всё собрано. Легенда!</div>';
+  $("anyc").hidden=!N.length;const msk=new Date(Date.now()+108e5).toISOString().slice(0,10),left=Math.round((Date.UTC(2027,0,10)-Date.parse(msk))/864e5);
+  $("anyt").innerHTML=left>=0?`Можно получить только <b>до 10 января</b>. ${left?`Ещё ${left} ${pl(left,"день","дня","дней")}.`:"Сегодня последний день!"}`:"Каникулы кончились, а эти остались с тобой навсегда.";
+  $("any").innerHTML=N.map(achRow).join("")}
+
+// ---------- итоги по периодам
+let pk="month",pi=-1;
+function drawPeriod(){
+  const L=S.periods[pk];if(pi<0||pi>=L.length)pi=L.length-1;const p=L[pi];
+  $("pname").textContent=p.label;$("pprev").disabled=pi<=0;$("pnext").disabled=pi>=L.length-1;
+  document.querySelectorAll("#pseg button").forEach(b=>b.classList.toggle("on",b.dataset.k==pk));
+  const T=[[p.n,pl(p.n,"задача","задачи","задач")],[p.acc==null?"—":p.acc+"%","верных"],[p.t?dur(p.t):"—","за задачами"],
+    [p.lit,pl(p.lit,"день","дня","дней")+" с огоньком"],[p.crowns+" 👑",pl(p.crowns,"корона","короны","корон")],[p.active+" из "+p.days,"дней с задачами"]];
+  $("ptiles").innerHTML=T.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("")+
+    (p.top?`<div class="tile wide"><span>⭐ Тема ${pk=="week"?"недели":pk=="month"?"месяца":pk=="half"?"полугодия":"года"}</span><b>${p.top.name}</b><span>${p.top.acc}% верных из ${p.top.n}</span></div>`:"");
+  const B=p.bars,mx=Math.max(1,...B.map(x=>x.n)),few=B.length<=12;
+  $("pchart").innerHTML=B.map((x,i)=>`<div><em>${few&&x.n?x.n:""}</em><i class="${x.n?"":"z"}" style="height:${x.n?Math.max(4,x.n/mx*88):2}px"></i><span>${few||i%5==0&&i<B.length-2||i==B.length-1?x.l:""}</span></div>`).join("");
+  const NM={bullet:"Пуля",blitz:"Блиц",rapid:"Рапид"},g=p.games||{};
+  const gs=Object.keys(NM).filter(k=>g[k]).map(k=>`${NM[k]} <b>${g[k][0]+g[k][1]+g[k][2]}</b>: +${g[k][0]} =${g[k][1]} −${g[k][2]}`);
+  $("pgames").innerHTML=gs.length?"♟ Партии: "+gs.join(" · "):""}
+document.querySelectorAll("#pseg button").forEach(b=>b.onclick=()=>{pk=b.dataset.k;pi=-1;drawPeriod()});
+$("pprev").onclick=()=>{pi--;drawPeriod()};$("pnext").onclick=()=>{pi++;drawPeriod()};
+
+// ---------- темы
+let tf="all";
+function themeRow(t){
+  const nx=t.next;let hint="";
+  if(nx){const parts=[];if(nx.n)parts.push(`ещё <b>${nx.n} ${pl(nx.n,"задача","задачи","задач")}</b>`);
+    if(nx.accLeft)parts.push(`поднять точность до <b>${nx.acc}%</b> (сейчас ${t.acc}%)`);
+    hint=`До ${MD[nx.medal]} ${MDG[nx.medal]}: `+(parts.length?parts.join(" и "):"<b>уже всё есть — медаль появится со следующей задачей!</b>")}
+  else hint="Высшая медаль! "+MD.diamond;
+  if(t.medal)hint+=`<br>${MD[t.medal]} ${MDN[t.medal]} — с ${dm(t.medalAt)}`;
+  hint+=`<br>Точность считается по последним ${Math.min(t.n,S.accWindow)} задачам темы (за всё время — ${t.accAll}%).`;
+  return `<div class="th" onclick="this.classList.toggle('open')"><div class="r1"><div class="md ${t.medal?"":"none"}">${t.medal?MDB[t.medal]:"○"}</div>
+    <div class="nm">${t.name}</div><div class="pc" style="color:${col(t.acc)}">${t.acc}%<small>${t.n} ${pl(t.n,"задача","задачи","задач")}</small></div></div>
+    <div class="bt"><i style="width:${t.acc}%;background:${col(t.acc)}"></i>${nx?`<u style="left:${nx.acc}%" title="нужно для медали"></u>`:""}</div>
+    <div class="hint">${hint}</div></div>`}
+function drawThemes(){
+  document.querySelectorAll("#tseg button").forEach(b=>b.classList.toggle("on",b.dataset.f==tf));
+  const c={};S.themes.forEach(t=>{if(t.medal)c[t.medal]=(c[t.medal]||0)+1});
+  $("msum").innerHTML=["diamond","gold","silver","bronze"].filter(k=>k!="diamond"||c[k]).map(k=>`<div>${MDB[k]}<b>${c[k]||0}</b>${MDN[k]}</div>`).join("")+
+    `<div><span style="font-size:32px;line-height:46px;display:block">🔒</span><b>${S.locked.length}</b>закрыто</div>`;
+  let h;
+  if(tf=="lk") h=S.locked.map(t=>`<div class="th lk"><div class="r1"><div class="md">🔒</div><div class="nm">${t.name}</div>
+     <div class="pc"><small>${t.n?`решено ${t.n}, `:""}ещё ${t.left}</small></div></div></div>`).join("")||'<div class="nog">Все темы открыты!</div>';
+  else{const L=S.themes.filter(t=>tf=="all"||(tf=="med"?t.medal:t.acc<60));
+    h=L.map(themeRow).join("")||`<div class="nog">${tf=="up"?"Слабых тем нет — красавчик!":"Медалей пока нет"}</div>`}
+  $("tlist").innerHTML=h;
+  $("mlg").innerHTML=`Медали: `+S.tiers.map(x=>`${MD[x.k]} ${x.n} задач и ${x.acc}%`).join(" · ")+
+    `. Процент — по последним ${S.accWindow} задачам темы. Взятую медаль не отбирают. Тема открывается с ${S.openAt} задач. Чёрточка на полоске — точность, нужная для следующей медали. Нажми на тему — покажу, что осталось.`}
+document.querySelectorAll("#tseg button").forEach(b=>b.onclick=()=>{tf=b.dataset.f;drawThemes()});
+
+// ---------- сложность
+let dk="all";
+function drawDiff(){document.querySelectorAll("#dseg button").forEach(b=>b.classList.toggle("on",b.dataset.k==dk));
+  $("dlist").innerHTML=S.diff[dk].map(b=>`<div class="bandrow"><span>${b.name}</span><div class="bt">${b.acc!=null?`<i style="width:${b.acc}%;background:${col(b.acc)}"></i>`:""}</div>
+   <div class="v" style="color:${b.acc!=null?col(b.acc):""}">${b.acc!=null?b.acc+"%":"—"}<small>${b.n} ${pl(b.n,"задача","задачи","задач")}</small></div></div>`).join("")}
+document.querySelectorAll("#dseg button").forEach(b=>b.onclick=()=>{dk=b.dataset.k;drawDiff()});
+
+// ---------- рекорды
+function drawRecords(){const R=S.records,mN=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+  const dd=s=>s?(+s.slice(8))+" "+mN[+s.slice(5,7)-1]:"";
+  const wk=s=>{if(!s)return"";const a=new Date(s+"T00:00:00Z"),b=new Date(a.getTime()+6*864e5);return"неделя с "+dd(s)};
+  const L=[/* hardest и sniper (сложнее 2400) скрыты 26.12: с тренером держим 2300–2400 */["day_n","🧩","Больше всего задач за день",v=>v,r=>dd(r.d)],["day_w","✅","Больше всего верных за день",v=>v,r=>dd(r.d)],
+    ["run","🔗","Верных подряд",v=>v,r=>dd(r.d)],
+    ["day_t","⏱","Дольше всего за задачами",v=>dur(v),r=>dd(r.d)],["week_n","📅","Лучшая неделя",v=>v+" задач",r=>wk(r.d)],
+    ["month_n","🗓","Лучший месяц",v=>v+" задач",r=>r.label],["streak","🔥","Самый длинный огонёк",v=>v+" "+pl(v,"день","дня","дней"),r=>""],
+    ["crowns_week","👑","Корон за неделю",v=>v,r=>wk(r.d)],["crowns_month","👑","Корон за месяц",v=>v,r=>r.label]];
+  $("recs").innerHTML=L.filter(x=>R[x[0]]&&R[x[0]].v).map(([k,e,l,fv,fd])=>{const r=R[k];
+    return `<div class="rec ${r.new?"new":""}"><div class="e">${e}</div><b>${fv(r.v)}</b><div class="l">${l}</div><div class="d">${fd(r)||"&nbsp;"}</div></div>`}).join("")+
+    (S.firstMedal&&Object.keys(S.firstMedal).length?`<div class="rec" style="grid-column:1/-1"><div class="l">Первые медали</div><div class="d">${
+      ["bronze","silver","gold","diamond"].filter(k=>S.firstMedal[k]).map(k=>`${MD[k]} ${S.firstMedal[k].theme} — ${dd(S.firstMedal[k].d)}`).join("<br>")}</div></div>`:"");
+  // цели: круглые числа
+  const nextOf=(v,steps)=>steps.find(s=>s>v)||Math.ceil((v+1)/5000)*5000;
+  const tn=S.total.n,th=S.time.all/3.6e6,gn=nextOf(tn,[100,250,500,1000,1500,2000,3000,5000,7500,10000]),gh=nextOf(th,[10,25,50,75,100,150,200,300,500]);
+  const ng=S.themes.find(t=>t.next&&t.next.medal=="gold"&&!t.next.n)||S.themes.filter(t=>t.next).sort((a,b)=>(a.next.n+a.next.accLeft*3)-(b.next.n+b.next.accLeft*3))[0];
+  const G=[[`🧩 Всего задач`,tn,gn,`${tn} из ${gn}`],[`⏱ Часов за задачами`,th,gh,`${th.toFixed(1).replace(".",",")} из ${gh}`]];
+  $("goals").innerHTML=G.map(([l,v,g,t])=>`<div class="goal"><div class="cap"><span>${l}</span><b>${t}</b></div><div class="bt"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join("")+
+    (ng?`<div class="goal"><div class="cap" style="display:block"><span>Ближайшая медаль</span><br><b>${MD[ng.next.medal]} ${ng.name}</b></div><div class="mlg" style="margin-top:2px">${
+      [ng.next.n?`ещё ${ng.next.n} ${pl(ng.next.n,"задача","задачи","задач")}`:"",ng.next.accLeft?`точность ${ng.next.acc}% (сейчас ${ng.acc}%)`:""].filter(Boolean).join(" и ")||"почти есть!"}</div></div>`:"")+
+    `<div class="mlg">Всего с ${dd(S.total.since)}: ${tn} ${pl(tn,"задача","задачи","задач")}, верно ${S.total.acc}%.</div>`;}
+
+// ---------- дебюты: данные зашифрованы, ключ хранится только на этом телефоне
+let O=null,E=null,dc="w",dm2="all";
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),KN="ogonek-deb";
+const store={get:()=>{try{return localStorage.getItem(KN)}catch(e){return null}},set:v=>{try{v?localStorage.setItem(KN,v):localStorage.removeItem(KN)}catch(e){}}};
+async function openWith(raw){const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(E.iv)},k,b64(E.data))))}
+async function tryPass(p){p=p.toLowerCase().replace(/[^a-z0-9]/g,"").replace(/(.{4})(?=.)/g,"$1-");
+  const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);
+  const raw=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(E.salt),iterations:600000},m,256));
+  O=await openWith(raw);store.set(btoa(String.fromCharCode(...raw)))}
+function askPass(err){$("dbo").hidden=true;$("dbl").innerHTML=`<div>🔒 Дебюты — секрет от соперников. Введи пароль, телефон его запомнит.</div><form class="lock"><input id="dbp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="пароль" aria-label="Пароль"><button>Открыть</button></form><div class="dberr">${err||""}</div>`;
+  $("dbl").querySelector("form").onsubmit=async e=>{e.preventDefault();const p=$("dbp").value;if(!p.trim())return;$("dbl").querySelector("button").textContent="…";
+    try{await tryPass(p);drawOp()}catch(x){askPass("Пароль не подошёл, попробуй ещё раз.")}}}
+async function loadOp(){try{E=await(await fetch("deb.json?t="+Date.now())).json()}catch(e){$("dbl").textContent="Не получилось загрузить дебюты, обнови страницу.";return}
+  const k=store.get();if(k)try{O=await openWith(b64(k));return drawOp()}catch(e){store.set(null)}
+  askPass()}
+function opRow(x,sub){const sc=Math.round(100*(x.w+x.d/2)/x.n),seg=(k,v)=>v?`<i class="${k}" style="flex:${v}"></i>`:"",has=x.sub&&x.sub.length;
+  return `<div class="db ${sub?"sub":""} ${has?"has":""}" ${has?`onclick="this.classList.toggle('open')"`:""}><div class="r1"><span class="nm">${x.name}</span><span class="pc" style="color:${sc>=55?ny?"#3c8a2c":"#8fdc5c":sc>=48?ny?"#b07a00":"#ffd84a":ny?"#c4392c":"#ff6a4a"}"><small>${x.n} ${pl(x.n,"партия","партии","партий")}</small>${sc}%</span></div>
+    <div class="wb" title="+${x.w} =${x.d} −${x.l}">${seg("w",x.w)}${seg("d",x.d)}${seg("l",x.l)}</div>${has?`<div class="sb" onclick="event.stopPropagation()">${x.sub.map(y=>opRow(y,1)).join("")}</div>`:""}</div>`}
+function drawOp(){$("dbl").innerHTML="";$("dbo").hidden=false;const T=O.t[dm2][dc];
+  document.querySelectorAll("#dbc button").forEach(b=>b.classList.toggle("on",b.dataset.k==dc));document.querySelectorAll("#dbm button").forEach(b=>b.classList.toggle("on",b.dataset.k==dm2));
+  $("dbt").innerHTML=T.rows.map(x=>opRow(x)).join("")||'<div class="nog">Пока мало партий</div>';
+  $("dbn").innerHTML=`Всего ${T.n} ${pl(T.n,"партия","партии","партий")} с людьми на Lichess с ${full(new Date(O.since+108e5).toISOString())}. Процент — набранные очки, ничья за половину. Зелёное — победы, серое — ничьи, красное — поражения. Дебюты реже 10 партий не показаны (их ${T.other}). Нажми на дебют со стрелкой — покажу варианты.`}
+document.querySelectorAll("#dbc button").forEach(b=>b.onclick=()=>{dc=b.dataset.k;drawOp()});
+document.querySelectorAll("#dbm button").forEach(b=>b.onclick=()=>{dm2=b.dataset.k;drawOp()});
+
+function draw(){loadOp();drawAch();drawPeriod();drawThemes();drawDiff();drawRecords();
+  const T=S.time;$("ttiles").innerHTML=[[T.yest,"вчера"],[T.week,"эта неделя"],[T.month,"этот месяц"],[T.all,"всего с "+dm(T.since)]]
+    .map(([v,s])=>`<div class="tile"><b>${v?dur(v):"—"}</b><span>${s}</span></div>`).join("")}
+const h=location.hash.slice(1);if(["ac","st","rc"].includes(h))show(h);
+})();
 </script>
 </body>
 </html>
