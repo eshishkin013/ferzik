@@ -1,5 +1,5 @@
 {
- "updated": "26.12 15:54",
+ "updated": "26.12 17:45",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -16,7 +16,7 @@
  "todayDone": true,
  "todayFrozen": false,
  "todayLevel": 1,
- "todayW": 13,
+ "todayW": 14,
  "goalW": 13,
  "creditIn": 0,
  "creditOut": 0,
@@ -1421,8 +1421,8 @@
   },
   {
    "d": "2026-12-26",
-   "p": 20,
-   "w": 13,
+   "p": 22,
+   "w": 14,
    "g": {
     "blitz": 1,
     "bullet": 43
