@@ -132,6 +132,45 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 .sq.w{background:#81b64c}.sq.d{background:#8b8987}.sq.l{background:#e02828}
 .nog{color:var(--muted)}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
+/* НОВЫЙ ГОД: включается классом ny (26.12–10.01), сам выключается по дате. Светлая зимняя деревня, ничего не мигает */
+.nyonly{display:none}
+.ny .nyonly{display:block}
+body.ny{--cream:#24394b;--muted:#5a7082;--gold:#b0501a;--ash:#7b8b97;--iceb:#1f5f94;background:#e6eff6;overflow-x:clip}
+#gar{position:absolute;left:0;right:0;top:0;height:64px;overflow:hidden;pointer-events:none;z-index:1}
+#gar svg{position:absolute;left:50%;top:0;transform:translateX(-50%);width:1560px;height:64px}
+body.ny .wrap{padding-top:58px}
+.ny .hero{position:relative;padding-bottom:0}
+.ny .hero::before{content:"";position:absolute;z-index:-1;left:50%;transform:translateX(-50%);width:100vw;top:-58px;bottom:0;background:linear-gradient(#a3c9e6,#c9e0f0 60%,#dfecf5)}
+#vil{position:relative;z-index:-1;left:50%;transform:translateX(-50%);width:100vw;height:230px;margin-top:-6px}
+#vil svg{display:block;width:100%;height:100%}
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(110,150,185,.22);animation:fall linear infinite}
+@keyframes fall{to{transform:translate(24px,calc(100vh + 24px))}}
+@media(prefers-reduced-motion:reduce){#snow i{display:none}}
+#nyt{margin:10px auto 0;font-size:16px;font-weight:700}
+#nyt b{color:#b8322a}
+.ny .card{position:relative;z-index:1;background:#f9fbfd;border-color:#d2e0eb;box-shadow:0 4px 14px rgba(70,110,145,.12)}
+.ny #vil+*,.ny .hero+.card{margin-top:0}
+.ny .card h2{color:#b8322a}
+.ny .flame svg{overflow:visible}
+.ny .flame.lit svg,.ny .flame.orange svg,.ny .flame.red svg{animation-duration:4s;filter:drop-shadow(0 5px 9px rgba(50,85,120,.28))}
+.ny .num{color:#d97400;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.ny .red~.num{color:#c92f27;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.ny .pause~.num{color:#2c6cc0;text-shadow:none}
+.ny .off~.num{color:#6d7d89}
+.ny .ice{background:rgba(255,255,255,.62);border-color:#8fb9d8;color:#1f5680}
+.ny .ring .t i{color:#3c8a2c}
+.ny .mnav button{background:#eaf1f7;border-color:#c9d9e5}
+.ny .cal>div{background:#eaf1f6}
+.ny .cal>.h,.ny .cal>.wk,.ny .cal>.unk{background:none}
+.ny .cal>.fut{background:#f2f6f9;color:#a5b5c1}
+.ny .cal>.lit{background:#fdf0c4}.ny .cal>.lo{background:#fde0c2}.ny .cal>.lr{background:#fad5cf}
+.ny .cal>.pz{background:#d6e6fa}.ny .cal>.fz{background:#f6ead0}.ny .cal>.rz{background:#d9ecf8}
+.ny .legend .it,.ny .gm{border-top-color:#dfe8ef}
+.ny .rank{background:#f0f5f9;border-color:#d5e1ea}
+.ny .rank.next{border-color:#c98a4a}
+.ny .rank.got{background:linear-gradient(160deg,#ffe9a8,#ffd7a0);border-color:#e6a52e;box-shadow:none;animation:none}
+.ny .rank.got .p{color:#9a4d00;filter:none}.ny .rank.got .k{color:#5a3300}.ny .rank.got .s{color:#7d5317}
 .tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:10px 0;margin:-18px 0 4px;background:linear-gradient(var(--deep) 80%,transparent)}
 .tabs button{padding:10px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:var(--cream);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .tabs button.on{background:linear-gradient(160deg,rgba(255,207,74,.3),rgba(255,138,42,.16));border-color:#ffcf4a;color:#fff3c4}
@@ -192,18 +231,70 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
 .mate:not(.got){color:var(--muted)}
 .mate:not(.got) .i{opacity:.35}
 .mate small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.tabs{grid-template-columns:repeat(4,1fr)}
+.tabs button{font-size:13px;line-height:1.25;padding:7px 2px}
+.tabs button i{display:block;font-style:normal;font-size:20px}
+.md img{width:30px;display:block;margin:0 auto}
+.ci1{width:1.35em;vertical-align:-.32em}
+.msum img{width:44px;display:block;margin:0 auto 2px}
+.asum{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:8px;font-size:15px;color:var(--muted)}
+.asum b{font-size:26px;color:var(--cream)}
+.abar{height:12px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden}
+.abar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffd84a,#ff8a2a)}
+.ac{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;padding:11px 0;border-top:1px solid rgba(255,255,255,.08)}
+.ac:first-child{border-top:0;padding-top:0}
+.ac .im{width:84px;height:84px;border-radius:14px;overflow:hidden;border:3px solid var(--lv)}
+.ac .im img{width:100%;height:100%;display:block}
+.ac .an{font-weight:800;font-size:18px;line-height:1.2}
+.ac .ad{font-size:15px;color:var(--muted);line-height:1.35;margin-top:2px}
+.ac .at{font-size:13px;font-weight:700;margin-top:4px;color:#8fdc5c}
+.ac .lvn{font-size:12px;font-weight:800;color:var(--lv)}
+.ac.no .im{border-color:var(--ash)}
+.ac.no .im img{filter:grayscale(1);opacity:.5}
+.ac .pr{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin-top:6px;font-size:13px;font-weight:700}
+.ac .pr .abar{height:8px}
+.ac .tx1{font-size:13px;margin-top:4px;color:var(--gold);font-weight:700}
+.l1{--lv:#5dbb63}.l2{--lv:#4a90e2}.l3{--lv:#a06be0}.l4{--lv:#f0a81c}.l0{--lv:#e5483d}
+.alg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13px;color:var(--muted)}
+.alg i{display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--lv);margin-right:5px}
+.nyb{border:2px solid #e5483d}
+.nyb .till{margin:-6px 0 12px;font-size:15px}
+.vil2{position:relative;left:50%;transform:translateX(-50%);width:100vw;height:150px;margin-top:-6px;margin-bottom:-22px;z-index:-1}
+.vil2 svg{display:block;width:100%;height:100%}
+/* зимнее оформление новых вкладок */
+body.ny{background:linear-gradient(#a3c9e6,#cfe2f0 170px,#e6eff6 330px)}
+.ny .vil2{display:block}
+.ny .tabs{z-index:6;background:none;margin-top:-6px}
+.ny .tabs button{background:#f9fbfd;border-color:#c3d6e4;color:#24394b;box-shadow:0 2px 6px rgba(70,110,145,.16)}
+.ny .tabs button.on{background:linear-gradient(160deg,#d9574a,#b8322a);border-color:#a02820;color:#fff}
+.ny .seg,.ny .tile,.ny .rec,.ny .mate{background:#eef4f9;border-color:#d5e1ea}
+.ny .seg button.on{background:#fff;color:#b8322a;box-shadow:0 1px 4px rgba(70,110,145,.25)}
+.ny .bandrow .bt,.ny .th .bt,.ny .goal .bt,.ny .abar{background:#dde7ef}
+.ny .th .bt u{background:#24394b}
+.ny .th,.ny .ac{border-top-color:#dfe8ef}
+.ny .rec b{color:#b45a00}
+.ny .rec.new{border-color:#e6a52e;background:#fff6dc;box-shadow:none}
+.ny .mate.got{background:linear-gradient(160deg,#ffeebc,#ffe0b4);border-color:#e6a52e}
+.ny .mate.got .i{color:#9a4d00}
+.ny .ac .at{color:#2f7d24}
+.ny .ac.no .im{border-color:#b9c7d2}
+.ny .card.nyb{border-color:#d9574a}
+.ny .hero::before{top:-150px}
 </style>
 </head>
 <body>
+<div id="snow" class="nyonly"></div><div id="gar" class="nyonly"></div>
 <div class="wrap">
-  <div class="tabs" id="tabs"><button data-t="og" class="on">🔥 Огонёк</button><button data-t="st">📊 Статистика</button><button data-t="rc">🏅 Рекорды</button></div>
+  <div class="tabs" id="tabs"><button data-t="og" class="on"><i>🔥</i>Огонёк</button><button data-t="ac"><i>🏆</i>Ачивки</button><button data-t="st"><i>📊</i>Статистика</button><button data-t="rc"><i>🚀</i>Рекорды</button></div>
   <div id="t-og">
   <div class="hero">
     <div class="flame off" id="flame"></div>
     <div class="num" id="num">–</div>
     <div class="lbl" id="lbl">дней подряд</div>
+    <div class="nyonly" id="nyt"></div>
     <div class="status" id="status">Загружаю…</div>
     <div id="ice"></div>
+    <div id="vil" class="nyonly" aria-hidden="true"></div>
   </div>
 
   <div class="card">
@@ -229,7 +320,14 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
   <div class="card legend"><h2>Как горит огонёк</h2><div id="legend"></div></div>
 
   </div>
-  <div id="t-st" hidden>
+  <div id="t-ac" hidden><div class="nyonly vil2" aria-hidden="true"></div>
+    <div class="card"><h2>Мои ачивки</h2><div class="asum" id="asum">Загружаю…</div><div class="abar"><i id="abar" style="width:0"></i></div>
+      <div class="alg"><span class="l1"><i></i>лёгкая</span><span class="l2"><i></i>средняя</span><span class="l3"><i></i>трудная</span><span class="l4"><i></i>легендарная</span></div></div>
+    <div class="card nyb" id="anyc" hidden><h2>🎄 Новогодние</h2><div class="till" id="anyt"></div><div id="any"></div></div>
+    <div class="card"><h2>Выполнено</h2><div id="adone"></div></div>
+    <div class="card"><h2>Ещё не выполнено</h2><div id="atodo"></div></div>
+  </div>
+  <div id="t-st" hidden><div class="nyonly vil2" aria-hidden="true"></div>
     <div class="card"><h2>Итоги</h2>
       <div class="seg" id="pseg"><button data-k="week">Неделя</button><button data-k="month" class="on">Месяц</button><button data-k="half">Полугодие</button><button data-k="year">Год</button></div>
       <div class="mnav"><button id="pprev" aria-label="Назад">‹</button><b id="pname"></b><button id="pnext" aria-label="Вперёд">›</button></div>
@@ -250,7 +348,7 @@ body{font-family:Nunito,system-ui,sans-serif;background:var(--deep);color:var(--
       <div class="mlg">Рейтинг задачи на Lichess: чем больше, тем сложнее. Процент — сколько решено верно.</div>
     </div>
   </div>
-  <div id="t-rc" hidden>
+  <div id="t-rc" hidden><div class="nyonly vil2" aria-hidden="true"></div>
     <div class="card"><h2>Мои рекорды</h2><div class="recs" id="recs"></div></div>
     <div class="card"><h2>Следующие цели</h2><div id="goals"></div></div>
     <div class="card"><h2>Именные маты</h2><div class="msum" id="matesum"></div><div class="mates" id="mates"></div>
@@ -267,15 +365,66 @@ function dd(s){const d=new Date(s+"T12:00:00Z");return d}
 const PAL={lit:["#ffb21f","#ffd84a","#fff07a","#fff07a","#fffbe0"],orange:["#ff5a1f","#ff8a2a","#ffcf4a","#ffcf4a","#fff3c4"],
   red:["#b3120f","#ff2d1a","#ff7a2a","#ff8a2a","#ffe08a"],pause:["#286edc","#5aa0ff","#bee1ff","#bee1ff","#f0f8ff"],
   off:["#4d5651","#6e7873","#969e9a","#969e9a","#c8cdca"]};
+// новогодние огоньки в колпачке: дни с NY0 по NY1 включительно; раньше заработанные — с короной
+const NY0="2026-12-26", NY1="2027-01-10", nyDay=d=>d>=NY0&&d<=NY1;
+const MSK=new Date(Date.now()+108e5).toISOString().slice(0,10);
+const NY=nyDay(MSK);
+if(NY){document.body.classList.add("ny");document.querySelector("meta[name=theme-color]").content="#a3c9e6";
+  const left=Math.round((Date.UTC(2027,0,1)-Date.parse(MSK+"T00:00:00Z"))/864e5);
+  document.getElementById("nyt").innerHTML=left>0?`🎄 До Нового года <b>${left} ${pl(left,"день","дня","дней")}</b>`:"🎄 <b>С Новым 2027 годом!</b>";
+  const C=["#d9574a","#e2b250","#5fa873","#6c9fce"];let g="",b="";
+  for(let i=0;i<12;i++){const x=i*130;g+=`M${x} 8Q${x+65} 58 ${x+130} 8`;
+    [.2,.5,.8].forEach((t,j)=>{const bx=x+130*t,by=8+100*t*(1-t),c=C[(i*3+j)%4];
+      b+=`<circle cx="${bx}" cy="${by+10}" r="11" fill="${c}" opacity=".16"/><rect x="${bx-2.5}" y="${by-1}" width="5" height="5" rx="1" fill="#8b7a4a"/><ellipse cx="${bx}" cy="${by+10}" rx="5" ry="7" fill="${c}"/>`})}
+  document.getElementById("gar").innerHTML=`<svg viewBox="0 0 1560 64"><path d="${g}" fill="none" stroke="#3f6a50" stroke-width="2.5"/>${b}</svg>`;
+  let sn="";for(let i=0;i<30;i++){const z=4+i%4,t=26+(i*7)%18;
+    sn+=`<i style="left:${(i*37+5)%100}%;width:${z}px;height:${z}px;opacity:${.75+.08*(i%3)};animation-duration:${t}s;animation-delay:-${(i*11)%t}s"></i>`}
+  document.getElementById("snow").innerHTML=sn;
+  // деревня: на телефоне видна середина (x 380–820), на широком экране — вся
+  const fir=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="-5" y="-12" width="10" height="14" fill="#7a5236"/>`+
+    [[-10,34,34],[-32,27,30],[-52,19,28]].map(([b,w,h])=>`<path d="M0 ${b-h}L${w} ${b}Q0 ${b+7} ${-w} ${b}Z" fill="#4f8f6c"/><path d="M0 ${b-h}L${w*.55} ${b-h*.45}Q${w*.3} ${b-h*.3} ${w*.12} ${b-h*.45}Q${-w*.1} ${b-h*.25} ${-w*.3} ${b-h*.42}L${-w*.55} ${b-h*.45}Z" fill="#fbfdff"/>`).join("")+`</g>`;
+  const house=(x,y,k,wall,line)=>`<g transform="translate(${x} ${y}) scale(${k})"><rect x="70" y="-108" width="15" height="34" fill="#a9604a"/><rect x="67" y="-113" width="21" height="8" rx="4" fill="#fff"/>
+<path d="M78-120q-9-9 0-18t2-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+<rect x="0" y="-58" width="104" height="58" fill="${wall}"/><path d="M0-46H104M0-34H104M0-22H104M0-10H104" stroke="${line}" stroke-width="2"/><path d="M0-58L52-102L104-58Z" fill="${wall}"/>
+<path d="M-14-54Q-10-62 48-109Q52-112 56-109Q114-62 118-54Q118-46 109-48Q102-50 97-55L52-91L7-55Q2-50-5-48Q-14-46-14-54Z" fill="#fff" stroke="#c6d9e7" stroke-width="1.5"/>
+<circle cx="52" cy="-70" r="8" fill="#ffd87a" stroke="#fff" stroke-width="3"/>
+<rect x="14" y="-43" width="32" height="28" rx="2" fill="#ffd87a" stroke="#fff" stroke-width="4"/><path d="M30-43V-15M14-29H46" stroke="#fff" stroke-width="3"/><path d="M10-13H50" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<rect x="64" y="-42" width="25" height="42" rx="2" fill="#5f7f9c" stroke="#fff" stroke-width="3"/><circle cx="83" cy="-20" r="2" fill="#ffd87a"/><circle cx="76.5" cy="-29" r="5.5" fill="none" stroke="#3f8a5c" stroke-width="3.5"/><circle cx="76.5" cy="-23" r="1.8" fill="#d2342c"/></g>`;
+  const man=(x,y,k)=>`<g transform="translate(${x} ${y}) scale(${k})" stroke-linecap="round"><path d="M-17-50L-40-66M-34-62L-42-56M17-50L40-68M34-63L43-59" stroke="#7a5236" stroke-width="3.5" fill="none"/>
+<g fill="#fff" stroke="#bcd2e2" stroke-width="2"><circle cy="-20" r="25"/><circle cy="-52" r="19"/><circle cy="-81" r="15"/></g>
+<path d="M-14-70Q0-62 14-70L15-64Q0-55-15-64Z" fill="#d2342c"/><path d="M7-64L15-44L6-42L1-61Z" fill="#b82a23"/>
+<circle cx="-5" cy="-85" r="2" fill="#2b3a45"/><circle cx="6" cy="-85" r="2" fill="#2b3a45"/><path d="M0-81L17-77L0-76Z" fill="#ee8a34"/><path d="M-6-75Q0-70 5-73" fill="none" stroke="#2b3a45" stroke-width="1.6"/>
+<circle cy="-50" r="2.2" fill="#2b3a45"/><circle cy="-41" r="2.2" fill="#2b3a45"/><path d="M-13-93L-9-111H10L14-93Z" fill="#4a78a8"/><path d="M-16-93H17" stroke="#3b628b" stroke-width="5"/></g>`;
+  const fence=(x,y,n)=>{let f=`<path d="M${x} ${y-9}h${n*12}M${x} ${y-19}h${n*12}" stroke="#a9794f" stroke-width="3"/>`;for(let i=0;i<=n;i++)f+=`<path d="M${x+i*12} ${y}v-25" stroke="#b98a5e" stroke-width="5"/><path d="M${x+i*12-2} ${y-26}h4" stroke="#fff" stroke-width="5" stroke-linecap="round"/>`;return f};
+  // наряженная ёлка на площади между домом и снеговиком
+  const xmas=(x,y,k)=>{let o=`<g transform="translate(${x} ${y}) scale(${k})" stroke-linejoin="round"><ellipse cx="0" cy="1" rx="42" ry="6" fill="#c9dbe8"/><rect x="-6" y="-14" width="12" height="15" fill="#7a5236"/>`;
+    [[-12,40,36],[-38,33,32],[-62,25,30],[-84,17,26]].forEach(([b,w,h],n)=>{o+=`<path d="M0 ${b-h}L${w} ${b}Q0 ${b+9} ${-w} ${b}Z" fill="${n%2?"#2f8a55":"#277a49"}"/><path d="M${-w*.72} ${b-h*.2}Q0 ${b+3} ${w*.62} ${b-h*.32}" fill="none" stroke="#ffd87a" stroke-width="2.6" stroke-linecap="round"/>`});
+    [[-26,-15,0],[-6,-13,1],[15,-14,2],[29,-17,3],[-19,-41,2],[2,-38,3],[20,-42,0],[-13,-65,1],[9,-64,2],[-6,-86,3],[7,-88,0]].forEach(([a,b,c])=>{o+=`<circle cx="${a}" cy="${b}" r="4.3" fill="${["#e0443a","#f2b632","#4a90e2","#f3f7fb"][c]}" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/><circle cx="${a-1.3}" cy="${b-1.4}" r="1.2" fill="#fff" opacity=".85"/>`});
+    o+=`<path d="M0-126L4-115L15.500-114.500L6.500-107.500L9.700-96.500L0-103L-9.700-96.500L-6.500-107.500L-15.500-114.500L-4-115Z" fill="#ffcf3a" stroke="#e09a1a" stroke-width="1.4"/>`;
+    [[-30,"#e0443a","#fff"],[20,"#4a90e2","#ffd84a"]].forEach(([a,c,l])=>{o+=`<rect x="${a}" y="-12" width="15" height="13" rx="1.500" fill="${c}"/><path d="M${a+7.5}-12V1M${a}-6H${a+15}" stroke="${l}" stroke-width="2.4"/><path d="M${a+7.5}-12q-6-7-6-2t6 2q6-7 6-2t-6 2" fill="${l}"/>`});
+    return o+"</g>"};
+  document.getElementById("vil").innerHTML=`<svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice"><path d="M0 128Q200 70 400 112T800 100T1200 112V260H0Z" fill="#c8dcea"/>
+${[[60,122,.42],[150,104,.5],[262,96,.42],[395,118,.45],[425,122,.36],[745,112,.42],[775,108,.52],[905,112,.45],[1050,116,.5]].map(a=>fir(...a)).join("")}
+<path d="M0 175Q300 118 600 160T1200 150V260H0Z" fill="#d9e7f1"/>${house(642,164,.52,"#c98f5e","#b57d4e")}${house(180,152,.6,"#b98a6a","#a67857")}${house(960,166,.62,"#c08455","#ab7146")}${fir(720,168,.62)}${fir(330,156,.75)}${fir(880,170,.7)}${fir(1120,162,.8)}
+<path d="M0 218Q250 186 600 212T1200 206V262H0Z" fill="#e6eff6"/>${fir(408,222,1.05)}${house(446,226,1.05,"#c4854f","#ad7140")}${fence(584,228,5)}${man(716,240,.86)}${xmas(626,240,1.12)}${fir(782,232,1.2)}${fir(80,220,1.2)}${fir(1010,228,1.1)}${house(250,222,.95,"#b87a55","#a26845")}${man(900,234,.8)}</svg>`}
+const MOROZ=`<g stroke-linejoin="round" stroke-linecap="round"><path d="M14 46Q8 72 20 90Q32 112 50 117Q68 112 80 90Q92 72 86 46Q70 36 50 36T14 46Z" fill="#fff" stroke="#b4cada" stroke-width="2"/>
+<path d="M22 38Q20 66 50 68Q80 66 78 38Q66 24 50 24T22 38Z" fill="#f8d2b4"/><circle cx="31" cy="56" r="7" fill="#f29a86"/><circle cx="69" cy="56" r="7" fill="#f29a86"/>
+<circle cx="38" cy="47" r="3.6" fill="#2b3a45"/><circle cx="62" cy="47" r="3.6" fill="#2b3a45"/><path d="M31 40Q37 35 43 39M57 39Q63 35 69 40" stroke="#fff" stroke-width="5" fill="none"/>
+<path d="M50 62Q38 58 27 67Q34 76 50 70Q66 76 73 67Q62 58 50 62Z" fill="#fff" stroke="#b4cada" stroke-width="1.6"/><path d="M43 77Q50 83 57 77Q50 75 43 77Z" fill="#c9463c"/><circle cx="50" cy="57" r="6.5" fill="#ec7f6b"/>
+<path d="M32 88Q36 98 44 103M68 88Q64 98 56 103" stroke="#cbdce8" stroke-width="2.4" fill="none"/></g>`;
+const HAT=`<g stroke-linejoin="round"><path d="M27 25C29 2 38-20 55-27C68-31 83-22 87-6C80-11 75-11 71-8C74 3 76 14 76 25Z" fill="#d2342c" stroke="#8f1d18" stroke-width="1.4"/>
+<path d="M58-19C66-19 70-14 71-8C74 3 76 14 76 25L66 25C67 8 65-8 58-19Z" fill="#a8231d" opacity=".55"/>
+<rect x="21" y="19" width="61" height="14" rx="7" fill="#f7f4ee" stroke="#cfd6d8" stroke-width="1"/><circle cx="88" cy="-1" r="8" fill="#f7f4ee" stroke="#cfd6d8" stroke-width="1"/></g>`;
 let FID=0;
-function flame(k){const c=PAL[k]||PAL.off,i="f"+(FID++);
-  const crown=k=="red"?`<linearGradient id="${i}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#e2a020"/></linearGradient>`:"";
+function flame(k,hat){
+  if(hat&&k=="red") return `<svg viewBox="0 -36 100 154">${MOROZ}<g transform="translate(-10.65 1.1) scale(1.15)">${HAT}</g></svg>`;const c=PAL[k]||PAL.off,i="f"+(FID++);
+  const crown=k=="red"&&!hat?`<linearGradient id="${i}c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset="1" stop-color="#e2a020"/></linearGradient>`:"";
   return `<svg viewBox="0 -36 100 154"><defs>
 <linearGradient id="${i}a" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[0]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient>
 <linearGradient id="${i}b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${c[3]}"/><stop offset="1" stop-color="${c[4]}"/></linearGradient>${crown}</defs>
-<path fill="url(#${i}a)" d="M50 4C56 26 80 38 80 72c0 24-14 44-30 44S20 96 20 72c0-16 8-24 14-32 2 10 6 16 12 18C42 38 44 20 50 4z"/>
+<path fill="url(#${i}a)"${NY?` stroke="${c[0]}" stroke-width="2"`:""} d="M50 4C56 26 80 38 80 72c0 24-14 44-30 44S20 96 20 72c0-16 8-24 14-32 2 10 6 16 12 18C42 38 44 20 50 4z"/>
 <path fill="url(#${i}b)" d="M50 58c4 10 16 16 16 32 0 12-7 20-16 20s-16-8-16-20c0-8 4-12 7-16 1 5 3 8 6 9-1-9 0-16 3-25z"/>`+
- (k=="red"?`<path fill="url(#${i}c)" stroke="#9a6a10" stroke-width="1.6" stroke-linejoin="round" d="M18 4 L21 -26 L35 -10 L50 -34 L65 -10 L79 -26 L82 4 Z"/>
+ (hat?HAT:k=="red"?`<path fill="url(#${i}c)" stroke="#9a6a10" stroke-width="1.6" stroke-linejoin="round" d="M18 4 L21 -26 L35 -10 L50 -34 L65 -10 L79 -26 L82 4 Z"/>
 <rect x="18" y="0" width="64" height="7" rx="2" fill="#c98a18"/><circle cx="21" cy="-27" r="4" fill="#fff6c8"/><circle cx="50" cy="-35" r="4.4" fill="#fff6c8"/><circle cx="79" cy="-27" r="4" fill="#fff6c8"/><circle cx="50" cy="-6" r="3.6" fill="#ff3b2a"/>`:"")+`</svg>`}
 const vw=k=>k+" "+pl(k,"верная","верных","верных");
 function needTxt(n,w){if(w&&w>=n)return vw(w);return n+" "+pl(n,"задача","задачи","задач")+(w?" и "+vw(w):"")}
@@ -284,7 +433,7 @@ fetch("../ogonek/data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const G=D.goal, GW=D.goalW||0, LV=D.lvW||{2:20,3:30};
   const fk=D.flame||D.mode;
   const days=D.days.map(x=>({...x,lit:x.s=="done"||x.s=="repaid",pz:x.s=="debt",fz:x.s=="frozen",rz:x.s=="rest",iz:x.s=="ice"})), today=days[days.length-1];
-  const fl=document.getElementById("flame");fl.className="flame "+fk;fl.innerHTML=flame(fk);
+  const fl=document.getElementById("flame");fl.className="flame "+fk;fl.innerHTML=flame(fk,NY);
   document.getElementById("num").textContent=D.streak;
   document.getElementById("lbl").textContent=pl(D.streak,"день","дня","дней")+(D.mode=="pause"?" · пауза":" подряд");
   const dn=D.debts.reduce((a,x)=>a+x.n,0), dw=D.debts.reduce((a,x)=>a+(x.w||0),0);
@@ -316,16 +465,16 @@ fetch("../ogonek/data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   // кружок: внутри — верные цветными кругами (до 13 жёлтый, до 20 оранжевый, до 30 красный),
   // снаружи — зелёные точки задач до нормы; в центре крупно верные, под ними «из N» (все задачи)
   const tw=today.w, W1=planW||13, W2=LV[2]+dw, W3=LV[3]+dw;
-  const numc=tw>W2?"#ff6a4a":tw>W1?"#ffa040":"#ffd84a";   // цвет числа = цвет текущего круга
+  const numc=NY?(tw>W2?"#c92f27":tw>W1?"#cc6200":"#a87400"):tw>W2?"#ff6a4a":tw>W1?"#ffa040":"#ffd84a", TRK=NY?"#dde7ef":"rgba(255,255,255,.1)";   // цвет числа = цвет текущего круга
   const tp=document.getElementById("tp");tp.textContent=D.todayFrozen?got:tw;tp.style.color=D.todayFrozen?"":numc;
   document.getElementById("tg").innerHTML=D.todayRest?"заморозка ❄️":D.todayFrozen?"турнир 🏆":`<i>из ${got}</i>`;
   const arc=(r,fr,col,wd)=>{const L=2*Math.PI*r;fr=Math.max(0,Math.min(1,fr));
     return fr?`<circle cx="80" cy="80" r="${r}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linecap="round" stroke-dasharray="${fr*L} ${L}"/>`:""};
-  let rs=`<circle cx="80" cy="80" r="55" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13"/>`;
+  let rs=`<circle cx="80" cy="80" r="55" fill="none" stroke="${TRK}" stroke-width="13"/>`;
   for(const [a,b,col] of [[0,W1,"#ffd84a"],[W1,W2,"#ff8a2a"],[W2,W3,"#ff3b2a"]])
     if(tw>a) rs+=arc(55,(Math.min(tw,b)-a)/(b-a),col,13);
   // снаружи — зелёная шкала задач до нормы (20 + долг)
-  rs+=`<circle cx="80" cy="80" r="73" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="7"/>`+arc(73,got/plan,"#7ccf4a",7);
+  rs+=`<circle cx="80" cy="80" r="73" fill="none" stroke="${TRK}" stroke-width="7"/>`+arc(73,got/plan,"#7ccf4a",7);
   if(GW&&D.todayLevel>=3&&D.todayDone) document.getElementById("tcrown").textContent="👑";
   document.getElementById("ringsvg").innerHTML=D.todayFrozen?"":`<svg viewBox="0 0 160 160">${rs}</svg>`;
   document.getElementById("facts").innerHTML=
@@ -349,7 +498,7 @@ fetch("../ogonek/data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   const kindOf=x=>x.lit?({2:"orange",3:"red"}[x.lv]||"lit"):x.pz?"pause":"off";
   const byD=Object.fromEntries(days.map(x=>[x.d,x]));
   const iso=t=>new Date(t).toISOString().slice(0,10), DAY=864e5, T0=dd(today.d).getTime();
-  const icon=x=>x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":flame(kindOf(x));
+  const icon=x=>x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":flame(kindOf(x),x.lit&&nyDay(x.d));
   // неделя — с понедельника по воскресенье текущей недели
   const mon=T0-((dd(today.d).getUTCDay()+6)%7)*DAY;
   document.getElementById("week").innerHTML=[0,1,2,3,4,5,6].map(i=>{
@@ -362,12 +511,13 @@ fetch("../ogonek/data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
     ["lit",`Жёлтый — норма`,`20 задач и 13 верных. Огонёк горит, серия растёт.`],
     ["orange",`Оранжевый — сильный день`,`20 верных задач за день.`],
     ["red",`Красный с короной — максимум`,`30 верных задач за день. Самый сильный огонёк!`],
+    ...(NY?[["ny",`В колпачке — новогодний`,`Особенный огонёк: его можно заработать только до 10 января. Цвета те же — жёлтый за норму, оранжевый за 20 верных.`],["dm",`Дед Мороз — максимум`,`На каникулах он приходит вместо красного огонька с короной: 30 верных задач за день. За него тоже дают заморозку 🧊.`]]:[]),
     ["pause",`Синий — пауза`,`Вчера норма не набралась — это долг. У тебя 2 дня, чтобы его решить: решил — огонёк снова горит, не решил — гаснет.`],
-    ["🏆",`Кубок — турнир`,`В день турнира задачи можно не решать: огонёк не гаснет.`],
-    ["❄️",`Снежинка — выходной`,`Выходной, который дают только мама или папа: поход, поездка, болезнь. Задачи можно не решать — огонёк не гаснет, но и серия в этот день не растёт.`],
-    ["🧊",`Заморозка — за корону`,`Каждая корона 👑 (30 верных за день) даёт заморозку, копить можно <b style="display:inline;font-size:15px;color:#cfe8ff">две</b>. Если долг не закрыт за 2 дня, вместо огонька сгорает заморозка — серия живёт дальше. В календаре такой день — 🧊.`]];
+    ["🏆",`Кубок — турнир`,`В день турнира задачи можно не решать: огонёк не гаснет. А выполнишь норму — вместо кубка загорится огонёк, и серия вырастет.`],
+    ["❄️",`Снежинка — выходной`,`Выходной, который дают только мама или папа: поход, поездка, болезнь. Задачи можно не решать — огонёк не гаснет. А выполнишь норму — вместо снежинки загорится огонёк, и серия вырастет.`],
+    ["🧊",`Заморозка — за корону`,`Каждая корона 👑 (30 верных за день) даёт заморозку, копить можно <b style="display:inline;font-size:15px;color:var(--iceb,#cfe8ff)">две</b>. Если долг не закрыт за 2 дня, вместо огонька сгорает заморозка — серия живёт дальше. В календаре такой день — 🧊.`]];
   document.getElementById("legend").innerHTML=L.map(([k,t,s])=>
-    `<div class="it"><div class="ic">${PAL[k]?flame(k):k}</div><div class="tx"><b>${t}</b>${s}</div></div>`).join("")+
+    `<div class="it"><div class="ic">${k=="ny"?flame("lit",true):k=="dm"?flame("red",true):PAL[k]?flame(k):k}</div><div class="tx"><b>${t}</b>${s}</div></div>`).join("")+
     `<div class="note">Важно: нужны <b>оба</b> условия. 12 верных из 12 — молодец, но норма — <b>20 задач</b>. А 20 задач и 10 верных — значит, реши ещё несколько, пока не будет <b>13 верных</b>.<br>Каждый день считается с нуля: лишние задачи на завтра не переносятся.</div>`;
 
   const ri=RANKS.findIndex(r=>D.best<r[0]);
@@ -396,7 +546,7 @@ fetch("../ogonek/data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
         const inM=d.slice(0,7)==iso(m0).slice(0,7), x=byD[d];
         if(!inM){h+=`<div class="unk"></div>`;continue}
         const c=d>today.d?"fut":!x||!x.known?"unk":x.lit?({2:"lo",3:"lr"}[x.lv]||"lit"):x.fz?"fz":x.rz||x.iz?"rz":x.pz?"pz":x.p>0?"some":"";
-        const ic=!x||d>today.d?"":x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":x.lit?flame(kindOf(x)):x.pz?flame("pause"):x.p>0?flame("off"):"";
+        const ic=!x||d>today.d?"":x.fz?"🏆":x.rz?"❄️":x.iz?"🧊":x.lit?flame(kindOf(x),nyDay(x.d)):x.pz?flame("pause"):x.p>0?flame("off"):"";
         h+=`<div class="${c} ${d==today.d?"now":""}" title="${x?d+": "+x.p+", верно "+x.w:d}"><span class="dn">${+d.slice(8)}</span>${ic?`<span class="ci">${ic}</span>`:""}</div>`}
       const full=wdays.every(d=>d<=today.d&&okDay(byD[d]))&&wdays.some(d=>byD[d].lit);
       h+=`<div class="wk" title="${full?"вся неделя с огоньком":""}">${full?flame("orange"):""}</div>`}
@@ -410,28 +560,46 @@ fetch("../ogonek/data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
   document.getElementById("foot").textContent="Обновлено "+D.updated;
 }).catch(()=>{document.getElementById("status").textContent="Не получилось загрузить данные, обнови страницу."});
 </script>
+<script src="art.js"></script>
 <script>
 (()=>{
 const pl=(n,a,b,c)=>{n=Math.abs(n)%100;const m=n%10;return n>10&&n<20?c:m==1?a:m>1&&m<5?b:c};
-const MD={bronze:"🥉",silver:"🥈",gold:"🥇",diamond:"💎"};
-const MDN={bronze:"бронза",silver:"серебро",gold:"золото",diamond:"бриллиант"};
-const MDG={bronze:"бронзы",silver:"серебра",gold:"золота",diamond:"бриллианта"};
+const uri=s=>"data:image/svg+xml,"+encodeURIComponent(s);
+const MD={},MDB={};for(const k of ["bronze","silver","gold","diamond"]){const u=uri(COIN[k]);MD[k]=`<img class="ci1" src="${u}" alt="">`;MDB[k]=`<img src="${u}" alt="">`}
+const MDN={bronze:"бронза",silver:"серебро",gold:"золото",diamond:"алмаз"};
+const MDG={bronze:"бронзы",silver:"серебра",gold:"золота",diamond:"алмаза"};
 const dur=ms=>{const m=Math.round(ms/60000);if(m<60)return m+" мин";const h=Math.floor(m/60),r=m%60;return h+" ч"+(r?" "+r+" мин":"")};
 const hrs=ms=>(ms/3.6e6).toFixed(ms<36e6?1:0).replace(".",",")+" ч";
 const dm=s=>s?s.slice(8)+"."+s.slice(5,7):"";
-const col=a=>a>=70?"#7ccf4a":a>=60?"#ffd84a":"#ff6a4a";
+const ny=document.body.classList.contains("ny");
+const col=a=>ny?(a>=70?"#3c8a2c":a>=60?"#b07a00":"#c4392c"):a>=70?"#7ccf4a":a>=60?"#ffd84a":"#ff6a4a";
 const $=id=>document.getElementById(id);
 let S=null;
 // вкладки
 const tabs=[...document.querySelectorAll("#tabs button")];
 function show(t){tabs.forEach(b=>b.classList.toggle("on",b.dataset.t==t));
-  $("t-og").hidden=t!="og";$("t-st").hidden=t!="st";$("t-rc").hidden=t!="rc";
+  for(const k of ["og","ac","st","rc"])$("t-"+k).hidden=k!=t;
   if(t!="og"&&!S) load();
   try{history.replaceState(null,"","#"+t)}catch(e){}
   window.scrollTo(0,0)}
 tabs.forEach(b=>b.onclick=()=>show(b.dataset.t));
 function load(){fetch("stats.json?t="+Date.now()).then(r=>r.json()).then(x=>{S=x;draw()})
-  .catch(()=>{$("ptiles").textContent="Не получилось загрузить статистику, обнови страницу."})}
+  .catch(()=>{$("ptiles").textContent=$("asum").textContent="Не получилось загрузить данные, обнови страницу."})}
+document.querySelectorAll(".vil2").forEach(x=>x.innerHTML=$("vil").innerHTML);
+
+// ---------- ачивки
+const MR=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+const full=s=>(+s.slice(8))+" "+MR[+s.slice(5,7)-1]+" "+s.slice(0,4);
+function achRow(a){const L=["новогодняя","лёгкая","средняя","трудная","легендарная"];
+  return `<div class="ac l${a.tier} ${a.at?"":"no"}"><div class="im"><img src="${uri(ART[a.id])}" alt=""></div><div><div class="lvn">${L[a.tier]}</div><div class="an">${a.name}</div><div class="ad">${a.desc}</div>${
+    a.at?`<div class="at">✓ ${full(a.at)}</div>`:(a.need?`<div class="pr"><div class="abar"><i style="width:${a.cur/a.need*100}%"></i></div><span>${a.best?"лучшее ":""}${a.cur} из ${a.need}</span></div>`:"")+(a.txt?`<div class="tx1">${a.txt}</div>`:"")}</div></div>`}
+function drawAch(){const A=S.ach||[],M=A.filter(a=>a.tier),N=A.filter(a=>!a.tier),got=A.filter(a=>a.at).length;
+  $("asum").innerHTML=`<span>Выполнено</span><b>${got} из ${A.length}</b>`;$("abar").style.width=(A.length?got/A.length*100:0)+"%";
+  $("adone").innerHTML=M.filter(a=>a.at).sort((a,b)=>b.at.localeCompare(a.at)||b.tier-a.tier).map(achRow).join("")||'<div class="nog">Пока пусто. Первая уже близко!</div>';
+  $("atodo").innerHTML=M.filter(a=>!a.at).map((a,i)=>[a,i]).sort((x,y)=>x[0].tier-y[0].tier||(y[0].need?y[0].cur/y[0].need:0)-(x[0].need?x[0].cur/x[0].need:0)||x[1]-y[1]).map(x=>achRow(x[0])).join("")||'<div class="nog">Всё собрано. Легенда!</div>';
+  $("anyc").hidden=!N.length;const msk=new Date(Date.now()+108e5).toISOString().slice(0,10),left=Math.round((Date.UTC(2027,0,10)-Date.parse(msk))/864e5);
+  $("anyt").innerHTML=left>=0?`Можно получить только <b>до 10 января</b>. ${left?`Ещё ${left} ${pl(left,"день","дня","дней")}.`:"Сегодня последний день!"}`:"Каникулы кончились, а эти остались с тобой навсегда.";
+  $("any").innerHTML=N.map(achRow).join("")}
 
 // ---------- итоги по периодам
 let pk="month",pi=-1;
@@ -445,8 +613,8 @@ function drawPeriod(){
     (p.top?`<div class="tile wide"><span>⭐ Тема ${pk=="week"?"недели":pk=="month"?"месяца":pk=="half"?"полугодия":"года"}</span><b>${p.top.name}</b><span>${p.top.acc}% верных из ${p.top.n}</span></div>`:"");
   const B=p.bars,mx=Math.max(1,...B.map(x=>x.n)),w=100/B.length;
   $("pchart").innerHTML=B.length?`<svg viewBox="0 0 100 60" preserveAspectRatio="none">${B.map((x,i)=>{const h=x.n/mx*46;
-    return `<rect x="${i*w+w*.15}" y="${50-h}" width="${w*.7}" height="${Math.max(h,.6)}" rx="${Math.min(1.2,w*.2)}" fill="${x.n?"#ff9a3a":"rgba(255,255,255,.12)"}"/>`}).join("")}
-    ${B.map((x,i)=>(B.length<=12||i%5==0||i==B.length-1)?`<text x="${i*w+w/2}" y="58" font-size="${B.length>12?3.6:4.2}" fill="#a9b3ad" text-anchor="middle">${x.l}</text>`:"").join("")}</svg>`:"";
+    return `<rect x="${i*w+w*.15}" y="${50-h}" width="${w*.7}" height="${Math.max(h,.6)}" rx="${Math.min(1.2,w*.2)}" fill="${x.n?"#ff9a3a":ny?"#dde7ef":"rgba(255,255,255,.12)"}"/>`}).join("")}
+    ${B.map((x,i)=>(B.length<=12||i%5==0||i==B.length-1)?`<text x="${i*w+w/2}" y="58" font-size="${B.length>12?3.6:4.2}" fill="${ny?"#5a7082":"#a9b3ad"}" text-anchor="middle">${x.l}</text>`:"").join("")}</svg>`:"";
   const NM={bullet:"Пуля",blitz:"Блиц",rapid:"Рапид"},g=p.games||{};
   const gs=Object.keys(NM).filter(k=>g[k]).map(k=>`${NM[k]} <b>${g[k][0]+g[k][1]+g[k][2]}</b>: +${g[k][0]} =${g[k][1]} −${g[k][2]}`);
   $("pgames").innerHTML=gs.length?"♟ Партии: "+gs.join(" · "):""}
@@ -460,18 +628,18 @@ function themeRow(t){
   if(nx){const parts=[];if(nx.n)parts.push(`ещё <b>${nx.n} ${pl(nx.n,"задача","задачи","задач")}</b>`);
     if(nx.accLeft)parts.push(`поднять точность до <b>${nx.acc}%</b> (сейчас ${t.acc}%)`);
     hint=`До ${MD[nx.medal]} ${MDG[nx.medal]}: `+(parts.length?parts.join(" и "):"<b>уже всё есть — медаль появится со следующей задачей!</b>")}
-  else hint="Высшая медаль! 💎";
+  else hint="Высшая медаль! "+MD.diamond;
   if(t.medal)hint+=`<br>${MD[t.medal]} ${MDN[t.medal]} — с ${dm(t.medalAt)}`;
   hint+=`<br>Точность считается по последним ${Math.min(t.n,S.accWindow)} задачам темы (за всё время — ${t.accAll}%).`;
-  return `<div class="th" onclick="this.classList.toggle('open')"><div class="r1"><div class="md ${t.medal?"":"none"}">${t.medal?MD[t.medal]:"○"}</div>
+  return `<div class="th" onclick="this.classList.toggle('open')"><div class="r1"><div class="md ${t.medal?"":"none"}">${t.medal?MDB[t.medal]:"○"}</div>
     <div class="nm">${t.name}</div><div class="pc" style="color:${col(t.acc)}">${t.acc}%<small>${t.n} ${pl(t.n,"задача","задачи","задач")}</small></div></div>
     <div class="bt"><i style="width:${t.acc}%;background:${col(t.acc)}"></i>${nx?`<u style="left:${nx.acc}%" title="нужно для медали"></u>`:""}</div>
     <div class="hint">${hint}</div></div>`}
 function drawThemes(){
   document.querySelectorAll("#tseg button").forEach(b=>b.classList.toggle("on",b.dataset.f==tf));
   const c={};S.themes.forEach(t=>{if(t.medal)c[t.medal]=(c[t.medal]||0)+1});
-  $("msum").innerHTML=["diamond","gold","silver","bronze"].filter(k=>k!="diamond"||c[k]).map(k=>`<div><b>${MD[k]} ${c[k]||0}</b>${MDN[k]}</div>`).join("")+
-    `<div><b>${S.locked.length}</b>закрыто</div>`;
+  $("msum").innerHTML=["diamond","gold","silver","bronze"].filter(k=>k!="diamond"||c[k]).map(k=>`<div>${MDB[k]}<b>${c[k]||0}</b>${MDN[k]}</div>`).join("")+
+    `<div><span style="font-size:32px;line-height:46px;display:block">🔒</span><b>${S.locked.length}</b>закрыто</div>`;
   let h;
   if(tf=="lk") h=S.locked.map(t=>`<div class="th lk"><div class="r1"><div class="md">🔒</div><div class="nm">${t.name}</div>
      <div class="pc"><small>${t.n?`решено ${t.n}, `:""}ещё ${t.left}</small></div></div></div>`).join("")||'<div class="nog">Все темы открыты!</div>';
@@ -479,7 +647,7 @@ function drawThemes(){
     h=L.map(themeRow).join("")||`<div class="nog">${tf=="up"?"Слабых тем нет — красавчик!":"Медалей пока нет"}</div>`}
   $("tlist").innerHTML=h;
   $("mlg").innerHTML=`Медали: `+S.tiers.map(x=>`${MD[x.k]} ${x.n} задач и ${x.acc}%`).join(" · ")+
-    `. Процент — по последним ${S.accWindow} задачам темы. Взятую медаль не отбирают. Тема открывается с ${S.openAt} задач. Белая чёрточка на полоске — точность, нужная для следующей медали. Нажми на тему — покажу, что осталось.`}
+    `. Процент — по последним ${S.accWindow} задачам темы. Взятую медаль не отбирают. Тема открывается с ${S.openAt} задач. Чёрточка на полоске — точность, нужная для следующей медали. Нажми на тему — покажу, что осталось.`}
 document.querySelectorAll("#tseg button").forEach(b=>b.onclick=()=>{tf=b.dataset.f;drawThemes()});
 
 // ---------- сложность
@@ -516,10 +684,10 @@ function drawRecords(){const R=S.records,mN=["января","февраля","м
   $("matesum").innerHTML=`<div><b>${got} из ${S.mates.length}</b>открыто</div>`;
   $("mates").innerHTML=S.mates.map(m=>`<div class="mate ${m.at?"got":""}"><div class="i">${m.at?"♚":"🔒"}</div>${m.name}${m.at?`<small>${dm(m.at)}</small>`:""}</div>`).join("")}
 
-function draw(){drawPeriod();drawThemes();drawDiff();drawRecords();
+function draw(){drawAch();drawPeriod();drawThemes();drawDiff();drawRecords();
   const T=S.time;$("ttiles").innerHTML=[[T.yest,"вчера"],[T.week,"эта неделя"],[T.month,"этот месяц"],[T.all,"всего с "+dm(T.since)]]
     .map(([v,s])=>`<div class="tile"><b>${v?dur(v):"—"}</b><span>${s}</span></div>`).join("")}
-const h=location.hash.slice(1);if(h=="st"||h=="rc")show(h);
+const h=location.hash.slice(1);if(["ac","st","rc"].includes(h))show(h);
 })();
 </script>
 </body>
