@@ -183,7 +183,12 @@ body.ny .wrap{padding-top:58px}
 .tile span{font-size:13px;color:var(--muted)}
 .tile.wide{grid-column:1/-1}
 .chart{margin-top:12px}
-.chart svg{width:100%;height:110px;display:block}
+.chart{display:flex;align-items:flex-end;gap:2px;height:128px}
+.chart div{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.chart i{display:block;width:72%;max-width:46px;border-radius:4px 4px 0 0;background:#ff9a3a}
+.chart i.z{background:rgba(255,255,255,.14);border-radius:1px}
+.chart em{font-style:normal;font-size:13px;font-weight:700;line-height:18px}
+.chart span{font-size:12px;line-height:18px;height:18px;color:var(--muted);white-space:nowrap}
 .gline{margin-top:10px;font-size:14px;color:var(--muted)}
 .gline b{color:var(--cream)}
 .bandrow{display:grid;grid-template-columns:92px 1fr 70px;gap:10px;align-items:center;margin:9px 0;font-size:15px}
@@ -223,14 +228,6 @@ body.ny .wrap{padding-top:58px}
 .goal .cap b{color:var(--cream)}
 .goal .bt{height:10px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}
 .goal .bt i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff8a2a)}
-.mates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.mate{border-radius:12px;padding:10px 4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.25}
-.mate .i{font-size:26px;line-height:1.2}
-.mate.got{border-color:rgba(255,207,74,.6);background:linear-gradient(160deg,rgba(255,207,74,.18),rgba(255,138,42,.06))}
-.mate.got .i{color:#ffe08a}
-.mate:not(.got){color:var(--muted)}
-.mate:not(.got) .i{opacity:.35}
-.mate small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
 .tabs{grid-template-columns:repeat(4,1fr)}
 .tabs button{font-size:13px;line-height:1.25;padding:7px 2px}
 .tabs button i{display:block;font-style:normal;font-size:20px}
@@ -267,19 +264,34 @@ body.ny{background:linear-gradient(#a3c9e6,#cfe2f0 170px,#e6eff6 330px)}
 .ny .tabs{z-index:6;background:none;margin-top:-6px}
 .ny .tabs button{background:#f9fbfd;border-color:#c3d6e4;color:#24394b;box-shadow:0 2px 6px rgba(70,110,145,.16)}
 .ny .tabs button.on{background:linear-gradient(160deg,#d9574a,#b8322a);border-color:#a02820;color:#fff}
-.ny .seg,.ny .tile,.ny .rec,.ny .mate{background:#eef4f9;border-color:#d5e1ea}
+.ny .seg,.ny .tile,.ny .rec{background:#eef4f9;border-color:#d5e1ea}
 .ny .seg button.on{background:#fff;color:#b8322a;box-shadow:0 1px 4px rgba(70,110,145,.25)}
 .ny .bandrow .bt,.ny .th .bt,.ny .goal .bt,.ny .abar{background:#dde7ef}
 .ny .th .bt u{background:#24394b}
 .ny .th,.ny .ac{border-top-color:#dfe8ef}
 .ny .rec b{color:#b45a00}
 .ny .rec.new{border-color:#e6a52e;background:#fff6dc;box-shadow:none}
-.ny .mate.got{background:linear-gradient(160deg,#ffeebc,#ffe0b4);border-color:#e6a52e}
-.ny .mate.got .i{color:#9a4d00}
 .ny .ac .at{color:#2f7d24}
 .ny .ac.no .im{border-color:#b9c7d2}
 .ny .card.nyb{border-color:#d9574a}
 .ny .hero::before{top:-150px}
+.db{border-top:1px solid rgba(128,150,165,.25);padding:10px 0}
+.db:first-child{border-top:0}
+.db .r1{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.db .nm{font-weight:800;font-size:16px;line-height:1.25}
+.db.sub .nm{font-weight:600;font-size:15px}
+.db .pc{font-weight:800;font-size:17px;white-space:nowrap}
+.db .pc small{font-weight:600;font-size:12px;color:var(--muted);margin-right:8px}
+.db .wb{display:flex;height:10px;border-radius:5px;overflow:hidden;margin-top:6px;gap:1px}
+.db .wb i{display:block}.db .wb .w{background:#81b64c}.db .wb .d{background:#9b9997}.db .wb .l{background:#e0483d}
+.db .sb{display:none;padding-left:14px}.db.open>.sb{display:block}
+.db.has{cursor:pointer}.db.has>.r1 .nm::after{content:"\00a0▾";color:var(--muted);font-size:13px}.db.open>.r1 .nm::after{content:"\00a0▴"}
+.lock{display:flex;gap:8px;margin-top:10px}
+.lock input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid rgba(128,150,165,.5);background:rgba(255,255,255,.08);color:inherit}
+.lock button{font:inherit;font-weight:800;padding:10px 16px;border-radius:12px;border:0;background:#e2b250;color:#16251d;cursor:pointer}
+.ny .lock input{background:#fff}.ny .lock button{background:#b8322a;color:#fff}
+.dberr{color:#e5483d;font-size:14px;margin-top:8px}
+.ny .chart i.z{background:#d3e0ea}
 </style>
 </head>
 <body>
@@ -336,6 +348,10 @@ body.ny{background:linear-gradient(#a3c9e6,#cfe2f0 170px,#e6eff6 330px)}
       <div class="gline" id="pgames"></div>
     </div>
     <div class="card"><h2>Время за задачами</h2><div class="tiles" id="ttiles"></div></div>
+    <div class="card"><h2>Мои дебюты</h2><div id="dbl"></div>
+      <div id="dbo" hidden><div class="seg" id="dbc"><button data-k="w" class="on">♔ Белыми</button><button data-k="b">♚ Чёрными</button></div>
+      <div class="seg" id="dbm"><button data-k="all" class="on">Все партии</button><button data-k="slow">Без пули</button></div>
+      <div id="dbt"></div><div class="mlg" id="dbn"></div></div></div>
     <div class="card"><h2>Мои темы</h2>
       <div class="msum" id="msum"></div>
       <div class="seg" id="tseg"><button data-f="all" class="on">Все</button><button data-f="med">Медали</button><button data-f="up">Прокачать</button><button data-f="lk">🔒</button></div>
@@ -351,8 +367,6 @@ body.ny{background:linear-gradient(#a3c9e6,#cfe2f0 170px,#e6eff6 330px)}
   <div id="t-rc" hidden><div class="nyonly vil2" aria-hidden="true"></div>
     <div class="card"><h2>Мои рекорды</h2><div class="recs" id="recs"></div></div>
     <div class="card"><h2>Следующие цели</h2><div id="goals"></div></div>
-    <div class="card"><h2>Именные маты</h2><div class="msum" id="matesum"></div><div class="mates" id="mates"></div>
-      <div class="mlg">Мат открывается, когда решишь верно хотя бы одну задачу с ним.</div></div>
   </div>
   <div class="foot" id="foot"></div>
 </div>
@@ -589,7 +603,7 @@ document.querySelectorAll(".vil2").forEach(x=>x.innerHTML=$("vil").innerHTML);
 
 // ---------- ачивки
 const MR=["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
-const full=s=>(+s.slice(8))+" "+MR[+s.slice(5,7)-1]+" "+s.slice(0,4);
+const full=s=>(+s.slice(8,10))+" "+MR[+s.slice(5,7)-1]+" "+s.slice(0,4);
 function achRow(a){const L=["новогодняя","лёгкая","средняя","трудная","легендарная"];
   return `<div class="ac l${a.tier} ${a.at?"":"no"}"><div class="im"><img src="${uri(ART[a.id])}" alt=""></div><div><div class="lvn">${L[a.tier]}</div><div class="an">${a.name}</div><div class="ad">${a.desc}</div>${
     a.at?`<div class="at">✓ ${full(a.at)}</div>`:(a.need?`<div class="pr"><div class="abar"><i style="width:${a.cur/a.need*100}%"></i></div><span>${a.best?"лучшее ":""}${a.cur} из ${a.need}</span></div>`:"")+(a.txt?`<div class="tx1">${a.txt}</div>`:"")}</div></div>`}
@@ -611,10 +625,8 @@ function drawPeriod(){
     [p.lit,pl(p.lit,"день","дня","дней")+" с огоньком"],[p.crowns+" 👑",pl(p.crowns,"корона","короны","корон")],[p.active+" из "+p.days,"дней с задачами"]];
   $("ptiles").innerHTML=T.map(([b,s])=>`<div class="tile"><b>${b}</b><span>${s}</span></div>`).join("")+
     (p.top?`<div class="tile wide"><span>⭐ Тема ${pk=="week"?"недели":pk=="month"?"месяца":pk=="half"?"полугодия":"года"}</span><b>${p.top.name}</b><span>${p.top.acc}% верных из ${p.top.n}</span></div>`:"");
-  const B=p.bars,mx=Math.max(1,...B.map(x=>x.n)),w=100/B.length;
-  $("pchart").innerHTML=B.length?`<svg viewBox="0 0 100 60" preserveAspectRatio="none">${B.map((x,i)=>{const h=x.n/mx*46;
-    return `<rect x="${i*w+w*.15}" y="${50-h}" width="${w*.7}" height="${Math.max(h,.6)}" rx="${Math.min(1.2,w*.2)}" fill="${x.n?"#ff9a3a":ny?"#dde7ef":"rgba(255,255,255,.12)"}"/>`}).join("")}
-    ${B.map((x,i)=>(B.length<=12||i%5==0||i==B.length-1)?`<text x="${i*w+w/2}" y="58" font-size="${B.length>12?3.6:4.2}" fill="${ny?"#5a7082":"#a9b3ad"}" text-anchor="middle">${x.l}</text>`:"").join("")}</svg>`:"";
+  const B=p.bars,mx=Math.max(1,...B.map(x=>x.n)),few=B.length<=12;
+  $("pchart").innerHTML=B.map((x,i)=>`<div><em>${few&&x.n?x.n:""}</em><i class="${x.n?"":"z"}" style="height:${x.n?Math.max(4,x.n/mx*88):2}px"></i><span>${few||i%5==0&&i<B.length-2||i==B.length-1?x.l:""}</span></div>`).join("");
   const NM={bullet:"Пуля",blitz:"Блиц",rapid:"Рапид"},g=p.games||{};
   const gs=Object.keys(NM).filter(k=>g[k]).map(k=>`${NM[k]} <b>${g[k][0]+g[k][1]+g[k][2]}</b>: +${g[k][0]} =${g[k][1]} −${g[k][2]}`);
   $("pgames").innerHTML=gs.length?"♟ Партии: "+gs.join(" · "):""}
@@ -678,12 +690,35 @@ function drawRecords(){const R=S.records,mN=["января","февраля","м
   $("goals").innerHTML=G.map(([l,v,g,t])=>`<div class="goal"><div class="cap"><span>${l}</span><b>${t}</b></div><div class="bt"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join("")+
     (ng?`<div class="goal"><div class="cap" style="display:block"><span>Ближайшая медаль</span><br><b>${MD[ng.next.medal]} ${ng.name}</b></div><div class="mlg" style="margin-top:2px">${
       [ng.next.n?`ещё ${ng.next.n} ${pl(ng.next.n,"задача","задачи","задач")}`:"",ng.next.accLeft?`точность ${ng.next.acc}% (сейчас ${ng.acc}%)`:""].filter(Boolean).join(" и ")||"почти есть!"}</div></div>`:"")+
-    `<div class="mlg">Всего с ${dd(S.total.since)}: ${tn} ${pl(tn,"задача","задачи","задач")}, верно ${S.total.acc}%.</div>`;
-  const got=S.mates.filter(m=>m.at).length;
-  $("matesum").innerHTML=`<div><b>${got} из ${S.mates.length}</b>открыто</div>`;
-  $("mates").innerHTML=S.mates.map(m=>`<div class="mate ${m.at?"got":""}"><div class="i">${m.at?"♚":"🔒"}</div>${m.name}${m.at?`<small>${dm(m.at)}</small>`:""}</div>`).join("")}
+    `<div class="mlg">Всего с ${dd(S.total.since)}: ${tn} ${pl(tn,"задача","задачи","задач")}, верно ${S.total.acc}%.</div>`;}
 
-function draw(){drawAch();drawPeriod();drawThemes();drawDiff();drawRecords();
+// ---------- дебюты: данные зашифрованы, ключ хранится только на этом телефоне
+let O=null,E=null,dc="w",dm2="all";
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),KN="ogonek-deb";
+const store={get:()=>{try{return localStorage.getItem(KN)}catch(e){return null}},set:v=>{try{v?localStorage.setItem(KN,v):localStorage.removeItem(KN)}catch(e){}}};
+async function openWith(raw){const k=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
+  return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(E.iv)},k,b64(E.data))))}
+async function tryPass(p){p=p.toLowerCase().replace(/[^a-z0-9]/g,"").replace(/(.{4})(?=.)/g,"$1-");
+  const m=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);
+  const raw=new Uint8Array(await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:b64(E.salt),iterations:600000},m,256));
+  O=await openWith(raw);store.set(btoa(String.fromCharCode(...raw)))}
+function askPass(err){$("dbo").hidden=true;$("dbl").innerHTML=`<div>🔒 Дебюты — секрет от соперников. Введи пароль, телефон его запомнит.</div><form class="lock"><input id="dbp" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="пароль" aria-label="Пароль"><button>Открыть</button></form><div class="dberr">${err||""}</div>`;
+  $("dbl").querySelector("form").onsubmit=async e=>{e.preventDefault();const p=$("dbp").value;if(!p.trim())return;$("dbl").querySelector("button").textContent="…";
+    try{await tryPass(p);drawOp()}catch(x){askPass("Пароль не подошёл, попробуй ещё раз.")}}}
+async function loadOp(){try{E=await(await fetch("deb.json?t="+Date.now())).json()}catch(e){$("dbl").textContent="Не получилось загрузить дебюты, обнови страницу.";return}
+  const k=store.get();if(k)try{O=await openWith(b64(k));return drawOp()}catch(e){store.set(null)}
+  askPass()}
+function opRow(x,sub){const sc=Math.round(100*(x.w+x.d/2)/x.n),seg=(k,v)=>v?`<i class="${k}" style="flex:${v}"></i>`:"",has=x.sub&&x.sub.length;
+  return `<div class="db ${sub?"sub":""} ${has?"has":""}" ${has?`onclick="this.classList.toggle('open')"`:""}><div class="r1"><span class="nm">${x.name}</span><span class="pc" style="color:${sc>=55?ny?"#3c8a2c":"#8fdc5c":sc>=48?ny?"#b07a00":"#ffd84a":ny?"#c4392c":"#ff6a4a"}"><small>${x.n} ${pl(x.n,"партия","партии","партий")}</small>${sc}%</span></div>
+    <div class="wb" title="+${x.w} =${x.d} −${x.l}">${seg("w",x.w)}${seg("d",x.d)}${seg("l",x.l)}</div>${has?`<div class="sb" onclick="event.stopPropagation()">${x.sub.map(y=>opRow(y,1)).join("")}</div>`:""}</div>`}
+function drawOp(){$("dbl").innerHTML="";$("dbo").hidden=false;const T=O.t[dm2][dc];
+  document.querySelectorAll("#dbc button").forEach(b=>b.classList.toggle("on",b.dataset.k==dc));document.querySelectorAll("#dbm button").forEach(b=>b.classList.toggle("on",b.dataset.k==dm2));
+  $("dbt").innerHTML=T.rows.map(x=>opRow(x)).join("")||'<div class="nog">Пока мало партий</div>';
+  $("dbn").innerHTML=`Всего ${T.n} ${pl(T.n,"партия","партии","партий")} с людьми на Lichess с ${full(new Date(O.since+108e5).toISOString())}. Процент — набранные очки, ничья за половину. Зелёное — победы, серое — ничьи, красное — поражения. Дебюты реже 10 партий не показаны (их ${T.other}). Нажми на дебют со стрелкой — покажу варианты.`}
+document.querySelectorAll("#dbc button").forEach(b=>b.onclick=()=>{dc=b.dataset.k;drawOp()});
+document.querySelectorAll("#dbm button").forEach(b=>b.onclick=()=>{dm2=b.dataset.k;drawOp()});
+
+function draw(){loadOp();drawAch();drawPeriod();drawThemes();drawDiff();drawRecords();
   const T=S.time;$("ttiles").innerHTML=[[T.yest,"вчера"],[T.week,"эта неделя"],[T.month,"этот месяц"],[T.all,"всего с "+dm(T.since)]]
     .map(([v,s])=>`<div class="tile"><b>${v?dur(v):"—"}</b><span>${s}</span></div>`).join("")}
 const h=location.hash.slice(1);if(["ac","st","rc"].includes(h))show(h);
