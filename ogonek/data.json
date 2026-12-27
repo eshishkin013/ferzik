@@ -1,5 +1,5 @@
 {
- "updated": "27.12 11:05",
+ "updated": "27.12 11:08",
  "goal": 20,
  "lvW": {
   "2": 20,
@@ -9,14 +9,14 @@
  "streak": 15,
  "best": 15,
  "mode": "lit",
- "flame": "orange",
+ "flame": "red",
  "debts": [],
  "todayLeft": 0,
  "todayLeftW": 0,
  "todayDone": true,
  "todayFrozen": false,
- "todayLevel": 2,
- "todayW": 27,
+ "todayLevel": 3,
+ "todayW": 30,
  "goalW": 13,
  "creditIn": 0,
  "creditOut": 0,
@@ -30,13 +30,13 @@
  "iceUsed": [],
  "iceToday": false,
  "widget": {
-  "text": "🔥 15",
-  "icon": "🔥",
+  "text": "🎅 15",
+  "icon": "🎅",
   "days": 15,
-  "line": "сильный день!",
-  "color": "#ff8a2a",
-  "full": "🔥 15\nсильный день!",
-  "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_ny_orange.png",
+  "line": "Дед Мороз! 🎅",
+  "color": "#ff3b2a",
+  "full": "🎅 15\nДед Мороз! 🎅",
+  "img": "https://eshishkin013.github.io/ferzik/ogonek/flame_ny_red.png",
   "num": "15",
   "ice": "🧊🧊"
  },
@@ -1446,13 +1446,13 @@
   },
   {
    "d": "2026-12-27",
-   "p": 37,
-   "w": 27,
+   "p": 40,
+   "w": 30,
    "g": {},
    "gr": {},
    "known": true,
    "s": "done",
-   "lv": 2
+   "lv": 3
   }
  ]
 }
