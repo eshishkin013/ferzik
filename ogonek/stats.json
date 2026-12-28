@@ -1,5 +1,5 @@
 {
- "built": "28.12 10:16",
+ "built": "28.12 10:25",
  "total": {
   "n": 1129,
   "w": 760,
@@ -578,7 +578,7 @@
    "new": false
   },
   "crowns_month": {
-   "v": 4,
+   "v": 5,
    "d": "2026-12-01",
    "label": "декабрь 2026",
    "new": false
@@ -1528,7 +1528,7 @@
     "acc": 83,
     "t": 1427736,
     "lit": 1,
-    "crowns": 0,
+    "crowns": 1,
     "days": 1,
     "active": 1,
     "top": null,
@@ -1988,7 +1988,7 @@
     "acc": 67,
     "t": 65200719,
     "lit": 16,
-    "crowns": 4,
+    "crowns": 5,
     "days": 28,
     "active": 20,
     "top": {
@@ -2140,7 +2140,7 @@
     "acc": 67,
     "t": 119036912,
     "lit": 16,
-    "crowns": 4,
+    "crowns": 5,
     "days": 181,
     "active": 55,
     "top": {
@@ -2204,7 +2204,7 @@
     "acc": 67,
     "t": 119036912,
     "lit": 16,
-    "crowns": 4,
+    "crowns": 5,
     "days": 362,
     "active": 55,
     "top": {
