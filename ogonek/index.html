@@ -495,6 +495,8 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
     (D.creditIn?`<div>Запас со вчера: <b>${D.creditIn}</b></div>`:"")+
     (D.todayFrozen?"":GW?(nn||nw?`<div>Осталось: <b>${needTxt(nn,nw)}</b></div>`:`<div>Норма есть ✅</div>`):"")+
     (dn||dw?`<div>Из них долг: <b>${needTxt(dn,dw)}</b></div>`:"")+
+    (D.min?`<div class="m">В счёт — задачи от ${D.min}</div>`:"")+
+    (D.easy?`<div class="m">Легче — не в счёт: ${D.easy}</div>`:"")+
     (D.best?`<div class="m">Рекорд серии: ${D.best} ${pl(D.best,"день","дня","дней")}</div>`:"");
 
 
@@ -532,7 +534,7 @@ fetch("data.json?t="+Date.now()).then(r=>r.json()).then(D=>{
     ["🧊",`Заморозка — за корону`,`Каждая корона 👑 (30 верных за день) даёт заморозку, копить можно <b style="display:inline;font-size:15px;color:var(--iceb,#cfe8ff)">две</b>. Если долг не закрыт за 2 дня, вместо огонька сгорает заморозка — серия живёт дальше. В календаре такой день — 🧊.`]];
   document.getElementById("legend").innerHTML=L.map(([k,t,s])=>
     `<div class="it"><div class="ic">${k=="ny"?flame("lit",true):k=="dm"?flame("red",true):PAL[k]?flame(k):k}</div><div class="tx"><b>${t}</b>${s}</div></div>`).join("")+
-    `<div class="note">Важно: нужны <b>оба</b> условия. 12 верных из 12 — молодец, но норма — <b>20 задач</b>. А 20 задач и 10 верных — значит, реши ещё несколько, пока не будет <b>13 верных</b>.<br>Каждый день считается с нуля: лишние задачи на завтра не переносятся.</div>`;
+    `<div class="note">${D.min?`С 31 декабря в счёт идут только задачи с рейтингом <b>от ${D.min}</b>: и в норму, и в корону, и в ачивки. Задачи легче — для разминки.<br>`:""}Важно: нужны <b>оба</b> условия. 12 верных из 12 — молодец, но норма — <b>20 задач</b>. А 20 задач и 10 верных — значит, реши ещё несколько, пока не будет <b>13 верных</b>.<br>Каждый день считается с нуля: лишние задачи на завтра не переносятся.</div>`;
 
   const ri=RANKS.findIndex(r=>D.best<r[0]);
   document.getElementById("ranks").innerHTML=RANKS.map((r,i)=>{
